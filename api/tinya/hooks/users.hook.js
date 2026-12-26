@@ -23,4 +23,11 @@ export const usersHook = hook('users', {
   beforeUpdate({ data, record, user, reject }) {
     assertCanManageSuperAdmin(data, record, user, reject);
   },
+  beforeDelete({ id, user, storage, reject }) {
+    if (user?.id && String(id) === String(user.id)) {
+      reject('FORBIDDEN', 'No puedes eliminar tu propia cuenta.');
+    }
+    const target = storage && typeof storage.get === 'function' ? storage.get('users', id) : null;
+    assertCanManageSuperAdmin(null, target, user, reject);
+  },
 });

@@ -19,7 +19,7 @@ export const RBAC_MANIFEST: RbacManifest = {
     'users.read': ['admin', 'superadmin'],
     'users.create': ['admin', 'superadmin'],
     'users.update': ['admin', 'superadmin'],
-    'users.delete': ['superadmin'],
+    'users.delete': ['admin', 'superadmin'],
 
     'patients.read': ['staff', 'admin', 'superadmin'],
     'patients.create': ['staff', 'admin', 'superadmin'],

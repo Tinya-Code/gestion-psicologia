@@ -14,9 +14,13 @@ export const users = schema('users', {
     lastLoginAt: number(),
   },
   scope: {
-    bypassRoles: ['admin', 'superadmin', 'root'],
+    bypassRoles: ['superadmin', 'root'],
     byRole: {
       staff: [{ field: 'id', op: 'eq', value: '$user.id' }],
+      admin: [
+        { field: 'role', op: 'in', value: ['staff', 'admin'] },
+        { field: 'is_super_admin', op: 'neq', value: true },
+      ],
     },
   },
   options: { timestamps: true, softDelete: true, cache: true },
@@ -24,6 +28,6 @@ export const users = schema('users', {
     read: ['staff', 'admin', 'superadmin'],
     create: ['admin', 'superadmin'],
     update: ['admin', 'superadmin'],
-    delete: ['superadmin'],
+    delete: ['admin', 'superadmin'],
   },
 });
