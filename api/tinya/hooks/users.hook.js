@@ -1,6 +1,6 @@
 import { hook } from '@tinya-code/gas-admin';
 
-function assertCanManageSuperAdmin(data, record, user) {
+function assertCanManageSuperAdmin(data, record, user, reject) {
   const actorRole = user?.role;
   if (actorRole === 'superadmin' || actorRole === 'root') {
     return;
@@ -12,15 +12,15 @@ function assertCanManageSuperAdmin(data, record, user) {
     record?.is_super_admin === true;
 
   if (touchesSuperAdmin) {
-    throw new Error('Solo un Super Admin puede asignar o modificar cuentas de Super Admin.');
+    reject('FORBIDDEN', 'Solo un Super Admin puede asignar o modificar cuentas de Super Admin.');
   }
 }
 
 export const usersHook = hook('users', {
-  beforeCreate({ data, user }) {
-    assertCanManageSuperAdmin(data, null, user);
+  beforeCreate({ data, user, reject }) {
+    assertCanManageSuperAdmin(data, null, user, reject);
   },
-  beforeUpdate({ data, record, user }) {
-    assertCanManageSuperAdmin(data, record, user);
+  beforeUpdate({ data, record, user, reject }) {
+    assertCanManageSuperAdmin(data, record, user, reject);
   },
 });
