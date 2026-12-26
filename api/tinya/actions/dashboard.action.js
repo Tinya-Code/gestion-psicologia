@@ -3,11 +3,21 @@ import { computeAgeStage, computePackageProgress } from '../lib/clinical-helpers
 
 export const dashboard = action('dashboard', {
   access: ['staff', 'admin', 'superadmin'],
-  run({ user, db }) {
+  run({ user, db, storage }) {
     const isStaffOnly = user && user.role === 'staff' && user.is_super_admin !== true;
-    const allPatients = db.patients.list({ size: 200 }).rows || [];
-    const allSessions = db.sessions.list({ size: 200 }).rows || [];
-    const allUsers = db.users ? db.users.list({ size: 200 }).rows || [] : [];
+    const allPatients = storage
+      ? storage.find('patients', {}) || []
+      : db.patients.list({ size: 200 }).rows || [];
+    const allSessions = storage
+      ? storage.find('sessions', {}) || []
+      : db.sessions.list({ size: 200 }).rows || [];
+    const allUsers = isStaffOnly
+      ? []
+      : storage
+        ? storage.find('users', {}) || []
+        : db.users
+          ? db.users.list({ size: 200 }).rows || []
+          : [];
 
     const patientById = new Map(allPatients.map((p) => [String(p.id), p]));
 
@@ -27,24 +37,28 @@ export const dashboard = action('dashboard', {
     );
     const feedbackCount = feedbackSessions.length;
 
-    const therapists = allUsers.filter((u) => u.role === 'staff' && u.active !== false);
-    const staffSummary = therapists.map((t) => {
-      const assignedPatients = allPatients.filter((p) => String(p.therapistId) === String(t.id));
-      const therapistSessions = allSessions.filter((s) => String(s.therapistId) === String(t.id));
-      const pendingPlansCount = therapistSessions.filter(
-        (s) => !String(s.topic ?? '').trim() || !String(s.activity ?? '').trim(),
-      ).length;
-      return {
-        id: t.id,
-        name: t.name,
-        patientsCount: assignedPatients.length,
-        sessionsCount: therapistSessions.length,
-        pendingPlansCount,
-        feedbackCount: therapistSessions.filter((s) =>
-          Boolean(s.feedback && String(s.feedback).trim()),
-        ).length,
-      };
-    });
+    const therapists = isStaffOnly
+      ? []
+      : allUsers.filter((u) => u.role === 'staff' && u.active !== false);
+    const staffSummary = isStaffOnly
+      ? []
+      : therapists.map((t) => {
+          const assignedPatients = allPatients.filter((p) => String(p.therapistId) === String(t.id));
+          const therapistSessions = allSessions.filter((s) => String(s.therapistId) === String(t.id));
+          const pendingPlansCount = therapistSessions.filter(
+            (s) => !String(s.topic ?? '').trim() || !String(s.activity ?? '').trim(),
+          ).length;
+          return {
+            id: t.id,
+            name: t.name,
+            patientsCount: assignedPatients.length,
+            sessionsCount: therapistSessions.length,
+            pendingPlansCount,
+            feedbackCount: therapistSessions.filter((s) =>
+              Boolean(s.feedback && String(s.feedback).trim()),
+            ).length,
+          };
+        });
 
     const recentPatients = visiblePatients
       .filter((p) => p.active !== false)

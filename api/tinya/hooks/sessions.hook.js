@@ -55,7 +55,7 @@ export const sessionsHook = hook('sessions', {
       description: `Sesión N° ${record.sessionNumber}: ${record.topic || 'Por planificar'} (${record.status || 'Pendiente'}).`,
     });
     if (record.status === 'Asistió') {
-      syncPatientProgress(storage, record.patientId);
+      syncPatientProgress(storage, record.patientId, runtime);
     }
   },
   afterUpdate({ record, previous, storage, runtime, user }) {
@@ -84,12 +84,12 @@ export const sessionsHook = hook('sessions', {
       });
     }
     if (statusChanged) {
-      syncPatientProgress(storage, record.patientId);
+      syncPatientProgress(storage, record.patientId, runtime);
     }
   },
-  afterDelete({ record, storage }) {
+  afterDelete({ record, storage, runtime }) {
     if (record?.patientId && record.status === 'Asistió') {
-      syncPatientProgress(storage, record.patientId);
+      syncPatientProgress(storage, record.patientId, runtime);
     }
   },
 });

@@ -95,24 +95,32 @@ export function generatePlanDates(startDate, count, weeklyFrequency = 2) {
   return dates;
 }
 
-export function syncPatientProgress(storage, patientId) {
+export function syncPatientProgress(storage, patientId, runtime) {
   if (!storage || !patientId) return;
   try {
     const patient = storage.get('patients', patientId);
     if (!patient || patient.deletedAt != null) return;
-    const allSessions = storage.find('sessions', {}) || [];
-    const attended = allSessions.filter(
-      (s) =>
-        s &&
-        s.deletedAt == null &&
-        String(s.patientId) === String(patientId) &&
-        s.status === 'Asistió',
+    const patientSessions =
+      storage.find('sessions', {
+        where: [{ field: 'patientId', op: 'eq', value: patientId }],
+      }) || [];
+    const attended = patientSessions.filter(
+      (s) => s && s.deletedAt == null && s.status === 'Asistió',
     ).length;
     const nextProgress = computePackageProgress(attended, patient.packageSessions);
     if (patient.packageProgress !== nextProgress) {
-      storage.updateMany('patients', [{ ...patient, id: patient.id, packageProgress: nextProgress }]);
+      const update = () =>
+        storage.updateMany('patients', [{ ...patient, id: patient.id, packageProgress: nextProgress }]);
+      if (typeof runtime?.lock === 'function') {
+        runtime.lock(update, 10000);
+      } else {
+        update();
+      }
     }
-  } catch {
-    // Progress sync should never block the primary session write.
+  } catch (err) {
+    runtime?.log?.('error', 'patients.syncProgress', {
+      patientId,
+      error: String(err),
+    });
   }
 }

@@ -63,9 +63,16 @@ export const patientsHook = hook('patients', {
             deletedAt: null,
           };
         });
-        storage.insertMany('sessions', rows);
-      } catch {
-        // Auto-generating plan skeleton must not break patient creation.
+        if (typeof runtime?.lock === 'function') {
+          runtime.lock(() => storage.insertMany('sessions', rows), 10000);
+        } else {
+          storage.insertMany('sessions', rows);
+        }
+      } catch (err) {
+        runtime?.log?.('error', 'patients.afterCreate.sessions', {
+          patientId: record.id,
+          error: String(err),
+        });
       }
     }
   },
@@ -76,27 +83,29 @@ export const patientsHook = hook('patients', {
       data.ageStage = computeAgeStage(data.birthDate, now);
     }
     if (data.packageSessions !== undefined && storage) {
-      const sessions = storage.find('sessions', {}) || [];
+      const sessions =
+        storage.find('sessions', {
+          where: [{ field: 'patientId', op: 'eq', value: record.id }],
+        }) || [];
       const attended = sessions.filter(
-        (s) =>
-          s &&
-          s.deletedAt == null &&
-          String(s.patientId) === String(record.id) &&
-          s.status === 'Asistió',
+        (s) => s && s.deletedAt == null && s.status === 'Asistió',
       ).length;
       data.packageProgress = computePackageProgress(attended, data.packageSessions);
     }
   },
-  afterUpdate({ record, previous, storage }) {
+  afterUpdate({ record, previous, storage, runtime }) {
     if (!storage || !record || !previous) return;
     if (
       previous.generalGoal !== record.generalGoal ||
       previous.therapyType !== record.therapyType
     ) {
       try {
-        const sessions = storage.find('sessions', {}) || [];
+        const sessions =
+          storage.find('sessions', {
+            where: [{ field: 'patientId', op: 'eq', value: record.id }],
+          }) || [];
         const updates = sessions
-          .filter((s) => s && s.deletedAt == null && String(s.patientId) === String(record.id))
+          .filter((s) => s && s.deletedAt == null)
           .map((s) => ({
             ...s,
             id: s.id,
@@ -104,10 +113,17 @@ export const patientsHook = hook('patients', {
             therapyType: record.therapyType || '',
           }));
         if (updates.length > 0) {
-          storage.updateMany('sessions', updates);
+          if (typeof runtime?.lock === 'function') {
+            runtime.lock(() => storage.updateMany('sessions', updates), 10000);
+          } else {
+            storage.updateMany('sessions', updates);
+          }
         }
-      } catch {
-        // Propagation error must not break patient update.
+      } catch (err) {
+        runtime?.log?.('error', 'patients.afterUpdate.sessions', {
+          patientId: record.id,
+          error: String(err),
+        });
       }
     }
   },

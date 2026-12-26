@@ -7,7 +7,7 @@ import {
 
 export const duplicateSession = action('sessions.duplicate', {
   access: ['staff', 'admin', 'superadmin'],
-  run({ input, user, db }) {
+  run({ input, user, db, storage }) {
     const sourceId = input?.id;
     if (!sourceId) {
       throw new TinyaError('VALIDATION_FAILED', 'Falta el identificador de la sesión a duplicar.');
@@ -21,9 +21,13 @@ export const duplicateSession = action('sessions.duplicate', {
       throw new TinyaError('NOT_FOUND', `Sesión no encontrada: ${sourceId}`);
     }
 
-    const existingSessions = (db.sessions.list({ size: 200 }).rows || []).filter(
-      (s) => String(s.patientId) === String(source.patientId),
-    );
+    const existingSessions = storage
+      ? storage.find('sessions', {
+          where: [{ field: 'patientId', op: 'eq', value: source.patientId }],
+        }) || []
+      : (db.sessions.list({ size: 200 }).rows || []).filter(
+          (s) => String(s.patientId) === String(source.patientId),
+        );
     const maxNumber = existingSessions.reduce(
       (max, s) => Math.max(max, Number(s.sessionNumber) || 0),
       0,

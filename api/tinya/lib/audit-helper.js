@@ -15,20 +15,23 @@ export function appendAuditLog({ storage, runtime, user, patientId, therapistId,
     const eventDate = new Date(now).toISOString().slice(0, 10);
     const id = typeof runtime?.uuid === 'function' ? runtime.uuid() : `aud_${now}`;
     const actorName = actorDisplayName(user);
-    storage.insertMany('audit_logs', [
-      {
-        id,
-        patientId,
-        therapistId,
-        eventDate,
-        actorName,
-        eventType,
-        description,
-        createdAt: now,
-        updatedAt: now,
-      },
-    ]);
-  } catch {
-    // Audit trail must never break the primary clinical write.
+    const entry = {
+      id,
+      patientId,
+      therapistId,
+      eventDate,
+      actorName,
+      eventType,
+      description,
+      createdAt: now,
+      updatedAt: now,
+    };
+    if (typeof runtime?.lock === 'function') {
+      runtime.lock(() => storage.insertMany('audit_logs', [entry]), 10000);
+    } else {
+      storage.insertMany('audit_logs', [entry]);
+    }
+  } catch (err) {
+    runtime?.log?.('error', 'audit_logs.append', { error: String(err) });
   }
 }
