@@ -1,0 +1,63 @@
+import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+
+export const recommendationsSchema: ResourceSchema = {
+  id: 'recommendations',
+  label: 'Recomendación',
+  labelPlural: 'Recomendaciones',
+  description: 'Recomendaciones clínicas y su fundamento para la continuidad del tratamiento.',
+  kind: 'collection',
+  hiddenInNav: true,
+  navGroup: 'Atención Clínica',
+  navOrder: 34,
+  uiViews: {
+    list: { type: 'list' },
+    create: { type: 'form', path: 'new' },
+    edit: { type: 'form', path: ':key/edit' },
+  },
+  endpoint: {
+    list: '/admin/recommendations',
+    get: '/admin/recommendations/{key}',
+    create: '/admin/recommendations',
+    update: '/admin/recommendations/{key}',
+    remove: '/admin/recommendations/{key}',
+  },
+  keyField: 'id',
+  titleField: 'recommendationType',
+  search: ['recommendationType', 'rationale'],
+  listColumns: [
+    { key: 'recordDate', label: 'Fecha', format: 'date', sortable: true },
+    { key: 'recommendationType', label: 'Recomendación', format: 'badge', sortable: true },
+    { key: 'rationale', label: 'Fundamento', sortable: false },
+    { key: 'authorName', label: 'Registrado por', sortable: true },
+  ],
+  fields: [
+    { key: 'patientId', type: 'relation', label: 'Paciente', required: true, source: { resource: 'patients', valueField: 'id', labelField: 'fullName' }, width: 6 },
+    {
+      key: 'therapistId',
+      type: 'relation',
+      label: 'Licenciada',
+      required: true,
+      onlyActive: true,
+      access: { read: 'role:admin', write: 'role:admin' },
+      source: { resource: 'users', valueField: 'id', labelField: 'name', filter: { role: 'staff' } },
+      width: 6,
+    },
+    { key: 'recordDate', type: 'date', label: 'Fecha', required: true, width: 4 },
+    {
+      key: 'recommendationType',
+      type: 'dropdown',
+      label: 'Recomendación',
+      required: true,
+      default: 'Continuar terapia',
+      options: [
+        { value: 'Continuar terapia', label: 'Continuar terapia' },
+        { value: 'Aumentar frecuencia', label: 'Aumentar frecuencia' },
+        { value: 'Sumar otra terapia', label: 'Sumar otra terapia' },
+        { value: 'Dar de alta', label: 'Dar de alta' },
+      ],
+      width: 4,
+    },
+    { key: 'authorName', type: 'text', label: 'Autor', readonlyOn: 'always', width: 4 },
+    { key: 'rationale', type: 'textarea', label: 'Fundamento de la recomendación', required: true, width: 12 },
+  ],
+};

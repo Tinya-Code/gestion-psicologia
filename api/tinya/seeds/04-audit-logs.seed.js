@@ -1,0 +1,61 @@
+import { defineSeed } from '@tinya-code/gas-admin';
+
+export const auditLogsSeed = defineSeed('audit_logs', {
+  keyField: 'id',
+  rows: [
+    {
+      id: 'aud-mateo-init',
+      patientId: 'pat-mateo-rojas',
+      therapistId: 'usr-karen',
+      eventDate: '2026-12-01',
+      actorName: 'Sistema',
+      eventType: 'Alta inicial',
+      description: 'Ficha creada (seed inicial)',
+    },
+    {
+      id: 'aud-luciana-init',
+      patientId: 'pat-luciana-paredes',
+      therapistId: 'usr-karen',
+      eventDate: '2026-12-01',
+      actorName: 'Sistema',
+      eventType: 'Alta inicial',
+      description: 'Ficha creada (seed inicial)',
+    },
+    {
+      id: 'aud-thiago-init',
+      patientId: 'pat-thiago-salas',
+      therapistId: 'usr-valeria',
+      eventDate: '2026-12-01',
+      actorName: 'Sistema',
+      eventType: 'Alta inicial',
+      description: 'Ficha creada (seed inicial)',
+    },
+    {
+      id: 'aud-camila-init',
+      patientId: 'pat-camila-torres',
+      therapistId: 'usr-zulema',
+      eventDate: '2026-12-01',
+      actorName: 'Sistema',
+      eventType: 'Alta inicial',
+      description: 'Ficha creada (seed inicial)',
+    },
+    {
+      id: 'aud-diego-init',
+      patientId: 'pat-diego-mendoza',
+      therapistId: 'usr-anasofia',
+      eventDate: '2026-12-01',
+      actorName: 'Sistema',
+      eventType: 'Alta inicial',
+      description: 'Ficha creada (seed inicial)',
+    },
+    {
+      id: 'aud-rosa-init',
+      patientId: 'pat-rosa-delgado',
+      therapistId: 'usr-yandira',
+      eventDate: '2026-12-01',
+      actorName: 'Sistema',
+      eventType: 'Alta inicial',
+      description: 'Ficha creada (seed inicial)',
+    },
+  ],
+});

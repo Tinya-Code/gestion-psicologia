@@ -1,0 +1,62 @@
+import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+
+export const evolutionsSchema: ResourceSchema = {
+  id: 'evolutions',
+  label: 'Evolución',
+  labelPlural: 'Evolución Clínica',
+  description: 'Registros periódicos del avance observado y nivel de logro de cada paciente.',
+  kind: 'collection',
+  hiddenInNav: true,
+  navGroup: 'Atención Clínica',
+  navOrder: 30,
+  uiViews: {
+    list: { type: 'list' },
+    create: { type: 'form', path: 'new' },
+    edit: { type: 'form', path: ':key/edit' },
+  },
+  endpoint: {
+    list: '/admin/evolutions',
+    get: '/admin/evolutions/{key}',
+    create: '/admin/evolutions',
+    update: '/admin/evolutions/{key}',
+    remove: '/admin/evolutions/{key}',
+  },
+  keyField: 'id',
+  titleField: 'progress',
+  search: ['progress', 'achievementLevel'],
+  listColumns: [
+    { key: 'recordDate', label: 'Fecha', format: 'date', sortable: true },
+    { key: 'achievementLevel', label: 'Nivel de logro', format: 'badge', sortable: true },
+    { key: 'progress', label: 'Avance observado', sortable: false },
+    { key: 'authorName', label: 'Registrado por', sortable: true },
+  ],
+  fields: [
+    { key: 'patientId', type: 'relation', label: 'Paciente', required: true, source: { resource: 'patients', valueField: 'id', labelField: 'fullName' }, width: 6 },
+    {
+      key: 'therapistId',
+      type: 'relation',
+      label: 'Licenciada',
+      required: true,
+      onlyActive: true,
+      access: { read: 'role:admin', write: 'role:admin' },
+      source: { resource: 'users', valueField: 'id', labelField: 'name', filter: { role: 'staff' } },
+      width: 6,
+    },
+    { key: 'recordDate', type: 'date', label: 'Fecha', required: true, width: 4 },
+    {
+      key: 'achievementLevel',
+      type: 'dropdown',
+      label: 'Nivel de logro',
+      required: true,
+      default: 'En proceso',
+      options: [
+        { value: 'Inicial', label: 'Inicial' },
+        { value: 'En proceso', label: 'En proceso' },
+        { value: 'Logrado', label: 'Logrado' },
+      ],
+      width: 4,
+    },
+    { key: 'authorName', type: 'text', label: 'Autor', readonlyOn: 'always', width: 4 },
+    { key: 'progress', type: 'textarea', label: 'Avance observado', required: true, width: 12 },
+  ],
+};

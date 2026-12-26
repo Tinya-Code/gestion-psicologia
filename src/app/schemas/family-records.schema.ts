@@ -1,0 +1,63 @@
+import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+
+export const familyRecordsSchema: ResourceSchema = {
+  id: 'family_records',
+  label: 'Registro familiar',
+  labelPlural: 'Participación Familiar',
+  description: 'Seguimiento de participación familiar y acuerdos o tareas para casa.',
+  kind: 'collection',
+  hiddenInNav: true,
+  navGroup: 'Atención Clínica',
+  navOrder: 32,
+  uiViews: {
+    list: { type: 'list' },
+    create: { type: 'form', path: 'new' },
+    edit: { type: 'form', path: ':key/edit' },
+  },
+  endpoint: {
+    list: '/admin/family_records',
+    get: '/admin/family_records/{key}',
+    create: '/admin/family_records',
+    update: '/admin/family_records/{key}',
+    remove: '/admin/family_records/{key}',
+  },
+  keyField: 'id',
+  titleField: 'homeAgreement',
+  search: ['homeAgreement', 'participationLevel'],
+  listColumns: [
+    { key: 'recordDate', label: 'Fecha', format: 'date', sortable: true },
+    { key: 'participationLevel', label: 'Participación', format: 'badge', sortable: true },
+    { key: 'homeAgreement', label: 'Acuerdo o tarea', sortable: false },
+    { key: 'authorName', label: 'Registrado por', sortable: true },
+  ],
+  fields: [
+    { key: 'patientId', type: 'relation', label: 'Paciente', required: true, source: { resource: 'patients', valueField: 'id', labelField: 'fullName' }, width: 6 },
+    {
+      key: 'therapistId',
+      type: 'relation',
+      label: 'Licenciada',
+      required: true,
+      onlyActive: true,
+      access: { read: 'role:admin', write: 'role:admin' },
+      source: { resource: 'users', valueField: 'id', labelField: 'name', filter: { role: 'staff' } },
+      width: 6,
+    },
+    { key: 'recordDate', type: 'date', label: 'Fecha', required: true, width: 4 },
+    {
+      key: 'participationLevel',
+      type: 'dropdown',
+      label: 'Participación de la familia',
+      required: true,
+      default: 'Media',
+      options: [
+        { value: 'Alta', label: 'Alta' },
+        { value: 'Media', label: 'Media' },
+        { value: 'Baja', label: 'Baja' },
+        { value: 'No asistió', label: 'No asistió' },
+      ],
+      width: 4,
+    },
+    { key: 'authorName', type: 'text', label: 'Autor', readonlyOn: 'always', width: 4 },
+    { key: 'homeAgreement', type: 'textarea', label: 'Acuerdo o tarea para casa', required: true, width: 12 },
+  ],
+};

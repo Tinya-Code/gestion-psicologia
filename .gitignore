@@ -7,7 +7,7 @@
 /bazel-out
 
 # Node
-/node_modules
+node_modules/
 npm-debug.log
 yarn-error.log
 
@@ -42,3 +42,14 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment & generated secrets
+.env
+.env.local
+src/environments/
+
+# Google Apps Script local artifacts
+api/.clasp.json
+api/tinya/.generated/
+api/.gas-smoke.env
+

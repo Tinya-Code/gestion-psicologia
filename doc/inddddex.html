@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Casa de Ana Paula | Demo</title>
+<style>
+:root{--navy:#123b70;--blue:#28639e;--sky:#eaf2fb;--pink:#e9afae;--bg:#f4f7fb;--ink:#243449;--muted:#718096;--line:#e2e9f1;--white:#fff;--green:#21845d;--amber:#a86b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800}.mark{width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:21px}
+.top-actions{display:flex;align-items:center;gap:10px}.chip{background:var(--sky);color:var(--navy);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:700}
+main{max-width:1180px;margin:30px auto;padding:0 20px}.welcome{max-width:780px;margin:8vh auto;text-align:center}.welcome .mark{margin:auto;width:62px;height:62px;font-size:30px;border-radius:19px}.welcome h1{font-size:34px;color:var(--navy);margin:18px 0 8px}.muted{color:var(--muted)}.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px auto;max-width:680px}.entry{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;text-align:left;box-shadow:0 10px 30px #123b700c;transition:.18s}.entry:hover{transform:translateY(-3px);border-color:#9cb8d7}.entry .symbol{width:48px;height:48px;border-radius:15px;background:var(--sky);display:grid;place-items:center;font-size:23px}.entry h2{color:var(--navy);margin:17px 0 5px;font-size:20px}.entry p{color:var(--muted);margin:0 0 20px;min-height:40px}.primary,.secondary,.soft,.danger{border:0;border-radius:10px;padding:10px 15px;font-weight:700}.primary{background:var(--navy);color:#fff}.primary:hover{background:var(--blue)}.secondary{background:#edf3fa;color:var(--navy)}.soft{background:#f8eeee;color:#8c5353}.danger{background:#fff0f0;color:#a33}.small{padding:7px 10px;font-size:12px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}.page-head h1{color:var(--navy);margin:0 0 5px;font-size:27px}.page-head p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:20px}.sidebar,.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:16px}.sidebar{padding:14px;height:max-content}.side-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:800;padding:8px 10px}.navbtn{width:100%;border:0;background:transparent;text-align:left;padding:11px 10px;border-radius:9px;color:#43546b;font-weight:600;margin:2px 0}.navbtn.active,.navbtn:hover{background:var(--sky);color:var(--navy)}.content{min-width:0}.panel{padding:20px;margin-bottom:16px}.panel h2{margin:0 0 14px;color:var(--navy);font-size:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.stat{padding:16px}.stat b{font-size:25px;color:var(--navy);display:block}.stat span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}.toolbar h2{margin:0}.patient-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.patient-card{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}.patient-card h3{margin:0 0 4px;color:var(--navy);font-size:16px}.meta{font-size:12px;color:var(--muted);margin-bottom:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{display:inline-block;border-radius:30px;background:#edf3fa;color:var(--navy);padding:4px 8px;font-size:11px;font-weight:700}.tag.green{background:#e9f6ef;color:var(--green)}.tag.amber{background:#fff5e5;color:var(--amber)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526176}.field input,.field select,.field textarea{border:1px solid #dce4ed;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);width:100%}.field textarea{min-height:78px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}.tab{border:0;background:transparent;padding:8px 11px;border-radius:8px;color:#5c6b7e;font-weight:700}.tab.active{background:var(--sky);color:var(--navy)}
+.notice{background:#fff8e9;border:1px solid #f1dfb8;color:#81591b;padding:12px 14px;border-radius:11px;margin:12px 0}.feedback{background:#fdf3f3;border:1px solid #f1dddd;color:#814d4d;padding:12px;border-radius:11px;margin:10px 0}.session{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.session h3{font-size:14px;color:var(--navy);margin:0}.session p{margin:6px 0;color:#526176}.session .row{margin-bottom:7px}.progress{height:7px;background:#edf1f5;border-radius:20px;overflow:hidden;margin-top:7px}.progress i{display:block;height:100%;background:#31956d}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.back{background:transparent;border:0;color:var(--blue);font-weight:700;padding:0;margin-bottom:14px}.empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed #ccd7e3;border-radius:12px}
+.footer-note{text-align:center;color:#9aa6b5;font-size:11px;padding:20px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:4px}.side-title{display:none}.navbtn{white-space:nowrap;width:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:12px}.stat b{font-size:21px}.patient-list{grid-template-columns:1fr}.entry-grid{grid-template-columns:1fr}.welcome{margin:4vh auto}.welcome h1{font-size:28px}.page-head{flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="mark">✿</div><div>La Casa de Ana Paula<small style="display:block;font-size:10px;color:#8190a3;font-weight:600">GESTIÓN TERAPÉUTICA · DEMO</small></div></div>
+  <div class="top-actions"><span id="currentUser" class="chip hidden"></span><button id="logoutBtn" class="secondary small hidden" onclick="logout()">Salir</button></div>
+</header>
+<main>
+  <section id="home" class="welcome">
+    <div class="mark">✿</div><h1>Bienvenida al equipo</h1>
+    <p class="muted">Selecciona cómo deseas ingresar a la plataforma de prueba.</p>
+    <div class="entry-grid">
+      <button class="entry" onclick="showTherapistPicker()"><div class="symbol">👩🏻‍⚕️</div><h2>Licenciadas</h2><p>Acceso individual a pacientes, formularios y planificación propia.</p><span class="primary" style="display:inline-block">Ingresar como licenciada →</span></button>
+      <button class="entry" onclick="enterAdmin()"><div class="symbol">📋</div><h2>Administradora</h2><p>Vista general de licenciadas, pacientes y supervisión clínica.</p><span class="primary" style="display:inline-block">Ingresar como administradora →</span></button>
+    </div>
+    <div class="muted" style="font-size:11px">Demostración con datos ficticios. No solicita claves ni guarda información en servidores.</div>
+  </section>
+
+  <section id="picker" class="welcome hidden">
+    <button class="back" onclick="goHome()">← Volver al inicio</button>
+    <h1>Selecciona tu perfil</h1><p class="muted">Cada licenciada verá únicamente su propio espacio de trabajo en esta demostración.</p>
+    <div id="therapistButtons" class="entry-grid"></div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="page-head"><div><h1 id="pageTitle">Mi espacio</h1><p id="pageSubtitle">Panel de trabajo</p></div><span class="tag" id="roleTag">LICENCIADA</span></div>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div class="content" id="mainContent"></div>
+    </div>
+  </section>
+  <div class="footer-note">Prototipo visual · Datos ficticios · No conectado a Google Apps Script ni a Google Sheets</div>
+</main>
+<script>
+const staff = ["Karen","Valeria","Zulema","Ana Sofía","Yandira"];
+let activeUser = null, activeRole = null, currentView = "dashboard", selectedPatientId = null, selectedAdminStaff = "Todas";
+let nextId = 100;
+const patients = [
+ {id:1,owner:"Karen",name:"Mateo Rojas",birth:"2020-04-12",therapy:"Terapia de Lenguaje",diagnosis:"Indicadores de dificultad en lenguaje expresivo",package:8,frequency:2,start:"2026-12-01",goal:"Favorecer la comunicación funcional y ampliar el lenguaje expresivo.",sessions:[
+  {n:1,date:"2026-12-01",objective:"Incrementar vocabulario funcional",topic:"Vocabulario de objetos cotidianos",activity:"Asociación de objetos reales con imágenes.",status:"Asistió",feedback:"Incluir oportunidades de comunicación espontánea."},
+  {n:2,date:"2026-12-03",objective:"Fortalecer comprensión verbal",topic:"Seguimiento de instrucciones",activity:"Juego de búsqueda y selección de objetos.",status:"Asistió",feedback:""},
+  {n:3,date:"2026-12-08",objective:"Favorecer combinación de palabras",topic:"Expansión de enunciados",activity:"Describir acciones mediante láminas.",status:"Asistió",feedback:""},
+  {n:4,date:"2026-12-10",objective:"Promover lenguaje espontáneo",topic:"Acciones y verbos",activity:"Secuencias de imágenes y preguntas abiertas.",status:"Asistió",feedback:"Dar mayor tiempo de respuesta."},
+  {n:5,date:"2026-12-15",objective:"Ampliar vocabulario",topic:"Categorías semánticas",activity:"Clasificación de tarjetas por categorías.",status:"Pendiente",feedback:""}
+ ]},
+ {id:2,owner:"Karen",name:"Luciana Paredes",birth:"2015-08-21",therapy:"Terapia de Aprendizaje",diagnosis:"Dificultades en lectoescritura",package:16,frequency:2,start:"2026-11-20",goal:"Fortalecer la fluidez lectora y la comprensión de textos.",sessions:[
+  {n:1,date:"2026-11-20",objective:"Reconocer sílabas trabadas",topic:"Sílabas consonánticas",activity:"Lectura de tarjetas y formación de palabras.",status:"Asistió",feedback:""},
+  {n:2,date:"2026-11-24",objective:"Mejorar fluidez",topic:"Lectura guiada",activity:"Lectura repetida de párrafos breves.",status:"Asistió",feedback:""}
+ ]},
+ {id:3,owner:"Valeria",name:"Thiago Salas",birth:"2018-02-05",therapy:"Terapia de Conducta",diagnosis:"Dificultades de autorregulación",package:8,frequency:3,start:"2026-12-02",goal:"Desarrollar estrategias de autorregulación y tolerancia a la frustración.",sessions:[
+  {n:1,date:"2026-12-02",objective:"Identificar emociones",topic:"Reconocimiento emocional",activity:"Tarjetas de emociones y situaciones.",status:"Asistió",feedback:""},
+  {n:2,date:"2026-12-04",objective:"Practicar estrategias de calma",topic:"Herramientas de autorregulación",activity:"Semáforo emocional y respiración.",status:"Reprogramada",feedback:"Precisar cómo se generalizará en casa."}
+ ]},
+ {id:4,owner:"Zulema",name:"Camila Torres",birth:"2012-06-17",therapy:"Psicología",diagnosis:"Ansiedad",package:8,frequency:2,start:"2026-12-01",goal:"Identificar señales de ansiedad y fortalecer recursos de afrontamiento.",sessions:[
+  {n:1,date:"2026-12-01",objective:"Identificar señales corporales",topic:"Ansiedad y cuerpo",activity:"Mapa corporal de sensaciones.",status:"Asistió",feedback:""}
+ ]},
+ {id:5,owner:"Ana Sofía",name:"Diego Mendoza",birth:"2010-09-09",therapy:"Atención y Concentración",diagnosis:"Dificultades atencionales",package:16,frequency:2,start:"2026-11-25",goal:"Fortalecer atención sostenida y control inhibitorio.",sessions:[
+  {n:1,date:"2026-11-25",objective:"Entrenar atención sostenida",topic:"Búsqueda visual",activity:"Láminas de cancelación y búsqueda de estímulos.",status:"Asistió",feedback:""}
+ ]},
+ {id:6,owner:"Yandira",name:"Rosa Delgado",birth:"1991-03-14",therapy:"Terapia de Pareja",diagnosis:"Dificultades de comunicación",package:0,frequency:1,start:"2026-12-05",goal:"Fortalecer comunicación asertiva y escucha activa.",sessions:[
+  {n:1,date:"2026-12-05",objective:"Reconocer patrones de comunicación",topic:"Comunicación en pareja",activity:"Ejercicio de escucha y validación.",status:"Asistió",feedback:""}
+ ]}
+];
+function age(b){if(!b)return "—";let d=new Date(b+"T00:00:00"),t=new Date(),a=t.getFullYear()-d.getFullYear();if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))a--;return a+" años"}
+function group(b){let a=parseInt(age(b));return a<12?"Niño":a<18?"Adolescente":"Adulto"}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function show(id){["home","picker","app"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function goHome(){activeUser=null;activeRole=null;show("home");document.getElementById("currentUser").classList.add("hidden");document.getElementById("logoutBtn").classList.add("hidden")}
+function showTherapistPicker(){document.getElementById("therapistButtons").innerHTML=staff.map((n,i)=>`<button class="entry" onclick="enterTherapist('${n}')"><div class="symbol">👩🏻‍⚕️</div><h2>${n}</h2><p>Espacio personal de planificación y pacientes.</p><span class="tag">LICENCIADA ${i+1}</span></button>`).join("");show("picker")}
+function enterTherapist(n){activeUser=n;activeRole="therapist";currentView="dashboard";selectedPatientId=null;renderApp()}
+function enterAdmin(){activeUser="Administradora";activeRole="admin";currentView="dashboard";renderApp()}
+function logout(){goHome()}
+function renderApp(){
+ show("app");document.getElementById("currentUser").textContent=activeUser;document.getElementById("currentUser").classList.remove("hidden");document.getElementById("logoutBtn").classList.remove("hidden");
+ document.getElementById("roleTag").textContent=activeRole==="admin"?"ADMINISTRADORA":"LICENCIADA";
+ document.getElementById("pageTitle").textContent=activeRole==="admin"?"Panel de Dirección Clínica":"Mi espacio de trabajo";
+ document.getElementById("pageSubtitle").textContent=activeRole==="admin"?"Vista general de las licenciadas y sus pacientes":"Tus pacientes, planificación y seguimiento";
+ let nav=activeRole==="admin"?[["dashboard","Resumen general"],["staff","Licenciadas"],["patients","Todos los pacientes"],["supervision","Supervisión"]]:[["dashboard","Resumen"],["patients","Mis pacientes"],["new","Registrar paciente"]];
+ document.getElementById("sidebar").innerHTML='<div class="side-title">MENÚ PRINCIPAL</div>'+nav.map(([v,l])=>`<button class="navbtn ${currentView===v?"active":""}" onclick="navigate('${v}')">${l}</button>`).join("")+(activeRole==="therapist"?'<div class="side-title" style="margin-top:14px">MI CUENTA</div><div style="padding:8px 10px;font-size:12px;color:#718096">Vista privada de '+esc(activeUser)+'</div>':'<div class="side-title" style="margin-top:14px">PERMISOS</div><div style="padding:8px 10px;font-size:12px;color:#718096">Acceso a todos los perfiles</div>');
+ renderContent();
+}
+function navigate(v){currentView=v;selectedPatientId=null;renderApp()}
+function mine(){return patients.filter(p=>activeRole==="admin"?(selectedAdminStaff==="Todas"||p.owner===selectedAdminStaff):p.owner===activeUser)}
+function renderContent(){
+ const el=document.getElementById("mainContent");
+ if(currentView==="dashboard"){el.innerHTML=activeRole==="admin"?adminDashboard():therapistDashboard();return}
+ if(currentView==="patients"){el.innerHTML=patientsView();return}
+ if(currentView==="new"){el.innerHTML=patientForm();return}
+ if(currentView==="staff"){el.innerHTML=staffView();return}
+ if(currentView==="supervision"){el.innerHTML=supervisionView();return}
+ if(currentView==="patient"){el.innerHTML=patientDetail();return}
+}
+function therapistDashboard(){
+ let list=mine(),done=list.reduce((a,p)=>a+p.sessions.filter(s=>s.status==="Asistió").length,0),pending=list.reduce((a,p)=>a+p.sessions.filter(s=>!s.topic||!s.activity).length,0);
+ return `<div class="stats"><div class="stat"><b>${list.length}</b><span>Mis pacientes</span></div><div class="stat"><b>${done}</b><span>Sesiones asistidas</span></div><div class="stat"><b>${pending}</b><span>Planes por completar</span></div></div>
+ <div class="panel"><div class="toolbar"><h2>Mis pacientes recientes</h2><button class="primary small" onclick="navigate('new')">+ Registrar paciente</button></div>${patientCards(list.slice(0,4))}</div>
+ <div class="panel"><h2>Recordatorios de trabajo</h2><div class="notice">Revisa que cada sesión tenga tema y actividad antes de finalizar tu planificación.</div><p class="muted" style="font-size:12px">Las observaciones de Dirección aparecerán dentro de la ficha del paciente y en las sesiones correspondientes.</p></div>`;
+}
+function adminDashboard(){
+ let all=patients,done=all.reduce((a,p)=>a+p.sessions.filter(s=>s.status==="Asistió").length,0),feedback=all.reduce((a,p)=>a+p.sessions.filter(s=>s.feedback).length,0);
+ return `<div class="stats"><div class="stat"><b>${staff.length}</b><span>Licenciadas</span></div><div class="stat"><b>${all.length}</b><span>Pacientes registrados</span></div><div class="stat"><b>${done}</b><span>Sesiones asistidas</span></div></div>
+ <div class="panel"><div class="toolbar"><h2>Resumen por licenciada</h2><span class="tag">Vista administrativa</span></div><div class="table-wrap"><table><thead><tr><th>Licenciada</th><th>Pacientes</th><th>Sesiones registradas</th><th>Feedback</th><th></th></tr></thead><tbody>${staff.map(n=>{let ps=patients.filter(p=>p.owner===n);return `<tr><td><b>${n}</b></td><td>${ps.length}</td><td>${ps.reduce((a,p)=>a+p.sessions.length,0)}</td><td>${ps.reduce((a,p)=>a+p.sessions.filter(s=>s.feedback).length,0)}</td><td><button class="secondary small" onclick="openStaff('${n}')">Ver espacio</button></td></tr>`}).join("")}</tbody></table></div></div>
+ <div class="panel"><h2>Accesos rápidos</h2><div class="actions"><button class="secondary" onclick="navigate('patients')">Ver todos los pacientes</button><button class="secondary" onclick="navigate('supervision')">Ir a supervisión</button><button class="secondary" onclick="navigate('staff')">Ver licenciadas</button></div><p class="muted" style="font-size:12px;margin-top:14px">Feedback registrado en los ejemplos: ${feedback}. Los datos son ilustrativos.</p></div>`;
+}
+function patientCards(list){if(!list.length)return '<div class="empty">Todavía no hay pacientes registrados en este espacio.</div>';return '<div class="patient-list">'+list.map(p=>`<div class="patient-card"><div class="row"><span class="tag">${esc(p.therapy)}</span><span class="tag green">${p.package?p.package+" sesiones":"Individual"}</span></div><h3 style="margin-top:12px">${esc(p.name)}</h3><div class="meta">${group(p.birth)} · ${age(p.birth)} · Inicio: ${esc(p.start||"—")}</div><div style="font-size:12px;margin-bottom:12px"><b>Objetivo:</b> ${esc(p.goal)}</div><div class="row"><span class="meta" style="margin:0">${p.sessions.length} sesiones registradas</span><button class="secondary small" onclick="openPatient(${p.id})">Abrir ficha →</button></div></div>`).join("")+'</div>'}
+function patientsView(){let list=mine();return `<div class="panel"><div class="toolbar"><h2>${activeRole==="admin"?"Pacientes registrados":"Mis pacientes"}</h2>${activeRole==="therapist"?'<button class="primary small" onclick="navigate(\'new\')">+ Nuevo paciente</button>':`<select style="max-width:190px;padding:8px" onchange="selectedAdminStaff=this.value;renderContent()"><option>Todas</option>${staff.map(n=>`<option ${selectedAdminStaff===n?"selected":""}>${n}</option>`).join("")}</select>`}</div>${patientCards(list)}</div>`}
+function patientForm(){return `<div class="panel"><h2>Registrar nuevo paciente</h2><p class="muted" style="font-size:12px;margin-top:-8px">El registro quedará asociado a ${esc(activeUser)} en esta demostración.</p><form id="newPatientForm" onsubmit="savePatient(event)"><div class="form-grid">
+<div class="field"><label>Nombre completo *</label><input name="name" required placeholder="Nombre y apellidos"></div>
+<div class="field"><label>Fecha de nacimiento *</label><input name="birth" type="date" required></div>
+<div class="field"><label>Terapia *</label><select name="therapy" required><option value="">Seleccionar</option>${["Terapia de Conducta","Terapia de Lenguaje","Terapia Ocupacional","Terapia de Aprendizaje","Atención y Concentración","Psicología","Terapia de Pareja"].map(x=>`<option>${x}</option>`).join("")}</select></div>
+<div class="field"><label>Diagnóstico o motivo de consulta</label><input name="diagnosis" placeholder="Breve (opcional)"></div>
+<div class="field"><label>Paquete / modalidad</label><select name="package"><option value="8">Paquete de 8 sesiones</option><option value="16">Paquete de 16 sesiones</option><option value="24">Paquete de 24 sesiones</option><option value="0">Terapia individual</option></select></div>
+<div class="field"><label>Frecuencia semanal</label><select name="frequency"><option value="2">2 veces por semana</option><option value="3">3 veces por semana</option><option value="4">4 veces por semana</option><option value="1">1 vez por semana</option></select></div>
+<div class="field"><label>Fecha de inicio</label><input name="start" type="date"></div>
+<div class="field full"><label>Objetivo general del paciente *</label><textarea name="goal" required placeholder="¿Qué se busca favorecer o desarrollar?"></textarea></div></div><div class="actions"><button class="primary" type="submit">Guardar paciente</button><button class="secondary" type="button" onclick="navigate('patients')">Cancelar</button></div></form></div>`}
+function savePatient(e){e.preventDefault();let f=new FormData(e.target),p={id:nextId++,owner:activeUser,name:f.get("name"),birth:f.get("birth"),therapy:f.get("therapy"),diagnosis:f.get("diagnosis"),package:+f.get("package"),frequency:+f.get("frequency"),start:f.get("start"),goal:f.get("goal"),sessions:[]};patients.push(p);selectedPatientId=p.id;currentView="patient";renderApp()}
+function openPatient(id){selectedPatientId=id;currentView="patient";renderContent()}
+function openStaff(n){selectedAdminStaff=n;currentView="patients";renderContent()}
+function patientDetail(){let p=patients.find(x=>x.id===selectedPatientId);if(!p)return '<div class="empty">Paciente no encontrado.</div>';let attended=p.sessions.filter(s=>s.status==="Asistió").length;
+ return `<button class="back" onclick="navigate('patients')">← Volver a pacientes</button><div class="panel"><div class="row"><div><h2 style="margin-bottom:4px">${esc(p.name)}</h2><div class="meta">${esc(p.owner)} · ${esc(p.therapy)} · ${group(p.birth)} · ${age(p.birth)}</div></div><span class="tag">${p.package?p.package+" sesiones":"Individual"}</span></div><p><b>Diagnóstico / motivo:</b> ${esc(p.diagnosis||"No registrado")}</p><p><b>Objetivo general:</b> ${esc(p.goal)}</p><p><b>Frecuencia:</b> ${p.frequency} vez/veces por semana · <b>Inicio:</b> ${esc(p.start||"—")}</p><div class="row"><span class="muted" style="font-size:12px">Avance del paquete</span><b>${attended}${p.package?" de "+p.package:" asistidas"}</b></div><div class="progress"><i style="width:${p.package?Math.min(100,attended/p.package*100):0}%"></i></div></div>
+ <div class="panel"><div class="tabs"><button class="tab active" onclick="patientTab('plan',this)">Ver plan</button><button class="tab" onclick="patientTab('attendance',this)">Asistencia</button><button class="tab" onclick="patientTab('planning',this)">Planificar</button></div><div id="patientTabContent">${planMarkup(p)}</div></div>
+ ${p.sessions.some(s=>s.feedback)?`<div class="panel"><h2>Indicaciones de Dirección</h2>${p.sessions.filter(s=>s.feedback).map(s=>`<div class="feedback"><b>Sesión ${s.n}:</b> ${esc(s.feedback)}</div>`).join("")}</div>`:""}`;
+}
+function patientTab(tab,btn){document.querySelectorAll(".tabs .tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");let p=patients.find(x=>x.id===selectedPatientId);document.getElementById("patientTabContent").innerHTML=tab==="plan"?planMarkup(p):tab==="attendance"?attendanceMarkup(p):planningMarkup(p)}
+function planMarkup(p){if(!p.sessions.length)return '<div class="empty">Aún no hay sesiones planificadas.</div>';return p.sessions.map(s=>`<div class="session"><div class="row"><h3>Sesión ${s.n}</h3><span class="tag ${s.status==="Asistió"?"green":s.status==="Pendiente"?"amber":""}">${esc(s.status||"Planificada")}</span></div><p><b>Fecha:</b> ${esc(s.date||"Por programar")}</p><p><b>Objetivo:</b> ${esc(s.objective||"Pendiente")}</p><p><b>Tema:</b> ${esc(s.topic||"Pendiente")}</p><p><b>Actividad:</b> ${esc(s.activity||"Pendiente")}</p>${s.feedback?`<div class="feedback"><b>Feedback de Dirección:</b> ${esc(s.feedback)}</div>`:""}</div>`).join("")}
+function attendanceMarkup(p){return `<div class="table-wrap"><table><thead><tr><th>Sesión</th><th>Fecha</th><th>Estado</th><th>Actualizar estado</th></tr></thead><tbody>${(p.sessions.length?p.sessions:Array.from({length:p.package||0},(_,i)=>({n:i+1,date:"",status:"Pendiente"}))).map(s=>`<tr><td>Sesión ${s.n}</td><td><input type="date" value="${esc(s.date||"")}" onchange="updateSession(${p.id},${s.n},'date',this.value)" style="padding:6px;border:1px solid #dce4ed;border-radius:7px"></td><td>${esc(s.status||"Pendiente")}</td><td><select onchange="updateSession(${p.id},${s.n},'status',this.value)" style="padding:6px;border:1px solid #dce4ed;border-radius:7px"><option ${s.status==="Pendiente"?"selected":""}>Pendiente</option><option ${s.status==="Asistió"?"selected":""}>Asistió</option><option ${s.status==="Faltó"?"selected":""}>Faltó</option><option ${s.status==="Reprogramada"?"selected":""}>Reprogramada</option></select></td></tr>`).join("")}</tbody></table></div>`}
+function updateSession(id,n,key,val){let p=patients.find(x=>x.id===id);let s=p.sessions.find(x=>x.n===n);if(!s){s={n,date:"",status:"Pendiente",objective:"",topic:"",activity:"",feedback:""};p.sessions.push(s);p.sessions.sort((a,b)=>a.n-b.n)}s[key]=val;renderContent()}
+function planningMarkup(p){return `<div class="notice"><b>Objetivo general:</b> ${esc(p.goal)}</div><form onsubmit="savePlanning(event,${p.id})"><div class="field"><label>Seleccionar sesión</label><select name="n" id="planningSession" onchange="loadSessionForm(${p.id},this.value)"><option value="new">Crear siguiente sesión</option>${Array.from({length:Math.max(p.sessions.length,p.package||0)},(_,i)=>`<option value="${i+1}">Sesión ${i+1}</option>`).join("")}</select></div><div id="sessionFields" style="margin-top:12px"><div class="form-grid"><div class="field full"><label>Objetivo de la sesión</label><input name="objective" placeholder="Objetivo específico"></div><div class="field"><label>Tema</label><input name="topic" placeholder="Tema a trabajar"></div><div class="field"><label>Fecha</label><input name="date" type="date"></div><div class="field full"><label>Actividad</label><textarea name="activity" placeholder="Dinámica, material o ejercicio"></textarea></div></div></div><div class="actions"><button class="primary" type="submit">Guardar planificación</button><button class="secondary" type="button" onclick="duplicatePrevious(${p.id})">Duplicar sesión anterior</button></div></form>`}
+function loadSessionForm(id,n){let p=patients.find(x=>x.id===id),s=p.sessions.find(x=>x.n===+n),form=document.querySelector("#patientTabContent form");if(!form)return;["objective","topic","date","activity"].forEach(k=>{if(form.elements[k])form.elements[k].value=s?.[k]||""})}
+function savePlanning(e,id){e.preventDefault();let p=patients.find(x=>x.id===id),f=new FormData(e.target),n=f.get("n")==="new"?Math.max(0,...p.sessions.map(s=>s.n))+1:+f.get("n"),s=p.sessions.find(x=>x.n===n);if(!s){s={n,status:"Pendiente",feedback:""};p.sessions.push(s)}["objective","topic","date","activity"].forEach(k=>s[k]=f.get(k));s.status=s.status||"Pendiente";renderContent();alert("Planificación guardada en los datos de demostración.")}
+function duplicatePrevious(id){let p=patients.find(x=>x.id===id),f=document.querySelector("#patientTabContent form"),prev=p.sessions.slice().sort((a,b)=>b.n-a.n)[0];if(!prev){alert("No hay una sesión anterior para duplicar.");return}["objective","topic","activity"].forEach(k=>{if(f.elements[k])f.elements[k].value=prev[k]||""});alert("Se copiaron el objetivo, tema y actividad de la última sesión.")}
+function staffView(){return `<div class="panel"><h2>Equipo de licenciadas</h2><div class="patient-list">${staff.map(n=>{let ps=patients.filter(p=>p.owner===n);return `<div class="patient-card"><h3>${n}</h3><div class="meta">${ps.length} paciente(s) registrados</div><button class="secondary small" onclick="openStaff('${n}')">Ver pacientes y planes →</button></div>`}).join("")}</div></div>`}
+function supervisionView(){let list=patients;return `<div class="panel"><h2>Supervisión clínica</h2><div class="form-grid"><div class="field"><label>Licenciada</label><select id="supStaff" onchange="filterSupervision()"><option>Todas</option>${staff.map(n=>`<option>${n}</option>`).join("")}</select></div><div class="field"><label>Paciente</label><select id="supPatient" onchange="renderSupervisionRows()"><option value="all">Todos los pacientes</option>${list.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("")}</select></div></div><div id="supervisionRows" style="margin-top:15px">${supervisionRows(list)}</div></div>`}
+function filterSupervision(){let n=document.getElementById("supStaff").value,ps=n==="Todas"?patients:patients.filter(p=>p.owner===n);document.getElementById("supPatient").innerHTML='<option value="all">Todos los pacientes</option>'+ps.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");renderSupervisionRows()}
+function renderSupervisionRows(){let n=document.getElementById("supStaff").value,id=document.getElementById("supPatient").value,ps=patients.filter(p=>(n==="Todas"||p.owner===n)&&(id==="all"||p.id===+id));document.getElementById("supervisionRows").innerHTML=supervisionRows(ps)}
+function supervisionRows(ps){let rows=ps.flatMap(p=>p.sessions.map(s=>({p,s})));if(!rows.length)return '<div class="empty">No hay sesiones registradas para estos filtros.</div>';return rows.map(({p,s})=>`<div class="session"><div class="row"><h3>${esc(p.name)} · Sesión ${s.n}</h3><span class="tag">${esc(p.owner)}</span></div><p><b>Terapia:</b> ${esc(p.therapy)} · <b>Fecha:</b> ${esc(s.date||"Sin fecha")}</p><p><b>Objetivo general:</b> ${esc(p.goal)}</p><p><b>Objetivo de sesión:</b> ${esc(s.objective||"Pendiente")}</p><p><b>Tema:</b> ${esc(s.topic||"Pendiente")}</p><p><b>Actividad:</b> ${esc(s.activity||"Pendiente")}</p><div class="field"><label>Observaciones de supervisión</label><textarea id="obs-${p.id}-${s.n}" placeholder="Observaciones de Dirección...">${esc(s.observation||"")}</textarea></div><div class="field" style="margin-top:9px"><label>Feedback para la licenciada</label><textarea id="fb-${p.id}-${s.n}" placeholder="Mejoras o indicaciones...">${esc(s.feedback||"")}</textarea></div><div class="actions"><button class="primary small" onclick="saveFeedback(${p.id},${s.n})">Guardar supervisión</button></div></div>`).join("")}
+function saveFeedback(id,n){let p=patients.find(x=>x.id===id),s=p.sessions.find(x=>x.n===n);s.observation=document.getElementById(`obs-${id}-${n}`).value;s.feedback=document.getElementById(`fb-${id}-${n}`).value;alert("Supervisión guardada en los datos locales de esta demostración.");renderContent()}
+show("home");
+</script>
+<script>
+const today=()=>new Date().toLocaleDateString("es-PE");
+const pat=()=>patients.find(p=>p.id===selectedPatientId);
+patients.forEach(p=>{p.active=true;p.evolution=[];p.family=[];p.recs=[];p.log=[{d:today(),who:"Sistema",t:"Ficha de demostración creada"}]});
+const log=(p,t)=>p.log.unshift({d:today(),who:activeUser,t});
+
+/* Registro en tres pasos */
+const STEPS=[["Datos personales",["name","birth"]],["Motivo y objetivo",["therapy","diagnosis","goal"]],["Plan de terapia",["package","frequency","start"]]];
+let step=0;
+function setupSteps(){
+ const f=document.getElementById("newPatientForm"),grid=f.querySelector(".form-grid");
+ STEPS.forEach(([title,names],i)=>{const s=document.createElement("div");s.className="form-grid step";s.style.gridColumn="1/-1";
+  s.innerHTML=`<h3 class="field full">Paso ${i+1} de 3: ${title}</h3>`;
+  names.forEach(n=>s.appendChild(f.elements[n].closest(".field")));grid.appendChild(s)});
+ const a=f.querySelector(".actions");
+ a.insertAdjacentHTML("afterbegin",'<button type="button" class="secondary" id="prev" onclick="goStep(-1)">Anterior</button><button type="button" class="primary" id="next" onclick="goStep(1)">Siguiente</button>');
+ f.addEventListener("keydown",e=>{if(e.key==="Enter"&&step<2&&e.target.tagName==="INPUT"){e.preventDefault();goStep(1)}});
+ step=0;goStep(0);
+}
+function goStep(d){
+ const f=document.getElementById("newPatientForm"),s=f.querySelectorAll(".step");
+ if(d>0&&![...s[step].querySelectorAll("input,select,textarea")].every(x=>x.reportValidity()))return;
+ step+=d;s.forEach((x,i)=>x.classList.toggle("hidden",i!==step));
+ document.getElementById("prev").classList.toggle("hidden",step===0);
+ document.getElementById("next").classList.toggle("hidden",step===2);
+ f.querySelector("[type=submit]").classList.toggle("hidden",step!==2);
+}
+const save0=savePatient;
+savePatient=e=>{const n=patients.length;save0(e);if(patients.length>n){const p=patients[patients.length-1];Object.assign(p,{active:true,evolution:[],family:[],recs:[],log:[]});log(p,"Paciente registrado")}};
+
+/* Activos e inactivos */
+let filter="activos";
+const cards0=patientCards;
+patientCards=list=>cards0(list.filter(p=>filter==="todos"||p.active===(filter==="activos")));
+
+/* Fichas */
+const EXTRA={evolution:"Evolución",family:"Familia",recs:"Recomendación",renew:"Renovación",log:"Historial"};
+const render0=renderContent;
+renderContent=()=>{
+ if(currentView==="dashboard")filter="activos";
+ render0();
+ if(currentView==="new")setupSteps();
+ if(currentView==="patients")document.getElementById("mainContent").insertAdjacentHTML("afterbegin",
+  `<div class="tabs">${["activos","inactivos","todos"].map(x=>`<button class="tab ${filter===x?"active":""}" onclick="filter='${x}';renderContent()">Pacientes: ${x}</button>`).join("")}</div>`);
+ if(currentView==="patient"){const p=pat(),t=document.querySelector("#mainContent .tabs");
+  t.insertAdjacentHTML("beforebegin",`<p><span class="tag ${p.active?"green":"amber"}">${p.active?"Activo":"Inactivo"}</span></p>`);
+  t.insertAdjacentHTML("beforeend",Object.entries(EXTRA).map(([k,l])=>`<button class="tab" onclick="patientTab('${k}',this)">${l}</button>`).join(""))}
+};
+const FORMS={
+ evolution:["Registrar avance","Avance observado","Nivel de logro",["Inicial","En proceso","Logrado"]],
+ family:["Registrar participación","Acuerdo o tarea para casa","Participación de la familia",["Alta","Media","Baja","No asistió"]],
+ recs:["Guardar recomendación","Fundamento de la recomendación","Recomendación",["Continuar terapia","Aumentar frecuencia","Sumar otra terapia","Dar de alta"]]
+};
+const tab0=patientTab;
+patientTab=(k,btn)=>{
+ if(!EXTRA[k])return tab0(k,btn);
+ document.querySelectorAll(".tabs .tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
+ const p=pat(),el=document.getElementById("patientTabContent"),opts=(a,v)=>a.map(x=>`<option ${x==v?"selected":""}>${x}</option>`).join("");
+ const list=a=>a.length?a.map(r=>`<div class="session"><b>${r.d} · ${esc(r.who)}</b><div>${esc(r.t)}</div></div>`).join(""):'<div class="empty">Sin registros todavía. Agrega el primero arriba.</div>';
+ if(k==="log"){el.innerHTML=list(p.log);return}
+ if(k==="renew"){el.innerHTML=`<form onsubmit="renew(event)"><div class="form-grid">
+  <div class="field"><label>Terapia</label><select name="therapy">${opts([...new Set([p.therapy,"Terapia de Conducta","Terapia de Lenguaje","Terapia Ocupacional","Terapia de Aprendizaje","Atención y Concentración","Psicología","Terapia de Pareja"])],p.therapy)}</select></div>
+  <div class="field"><label>Sesiones a agregar</label><select name="add"><option value="0">Ninguna</option>${opts([8,16,24])}</select></div>
+  <div class="field"><label>Veces por semana</label><select name="frequency">${opts([1,2,3,4],p.frequency)}</select></div>
+  <div class="field"><label>Estado</label><select name="state">${opts(["Activo","Inactivo"],p.active?"Activo":"Inactivo")}</select></div>
+  <div class="field full"><label>Motivo de la decisión *</label><textarea name="why" required></textarea></div></div>
+  <div class="actions"><button class="primary">Guardar cambios</button></div></form>`;return}
+ const [button,label,sel,choices]=FORMS[k];
+ el.innerHTML=`<form onsubmit="addRecord(event,'${k}')"><div class="form-grid"><div class="field full"><label>${sel}</label><select name="c">${opts(choices)}</select></div>
+  <div class="field full"><label>${label} *</label><textarea name="t" required></textarea></div></div><div class="actions"><button class="primary">${button}</button></div></form>${list(p[k])}`;
+};
+function reopen(k){renderContent();const i=Object.keys(EXTRA).indexOf(k);const b=[...document.querySelectorAll("#mainContent .tabs .tab")].slice(-5)[i];patientTab(k,b)}
+function addRecord(e,k){e.preventDefault();const p=pat(),f=new FormData(e.target),t=f.get("c")+": "+f.get("t");p[k].unshift({d:today(),who:activeUser,t});log(p,EXTRA[k]+". "+t);reopen(k)}
+function renew(e){e.preventDefault();const p=pat(),f=new FormData(e.target),add=+f.get("add"),th=f.get("therapy"),fr=+f.get("frequency"),st=f.get("state");
+ log(p,`Terapia: ${p.therapy} → ${th}; sesiones agregadas: ${add}; frecuencia: ${p.frequency} → ${fr}; estado: ${st}. Motivo: ${f.get("why")}`);
+ Object.assign(p,{therapy:th,package:p.package+add,frequency:fr,active:st==="Activo"});reopen("log")}
+</script>
+</body></html>

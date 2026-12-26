@@ -1,0 +1,9 @@
+{
+  "name": "gestor-licenciadas-api",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@tinya-code/gas-admin": "^3.0.3"
+  }
+}

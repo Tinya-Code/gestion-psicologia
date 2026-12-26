@@ -1,23 +1,40 @@
 import { TestBed } from '@angular/core/testing';
+import { validateRbacManifest } from '@tinya-code/gas-admin-ui';
+
 import { App } from './app';
+import { appConfig } from './app.config';
+import { RBAC_MANIFEST, schemas } from './schemas/registry';
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: appConfig.providers,
     }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, gestor-licenciadas');
+  it('should declare a valid RBAC manifest with no errors', () => {
+    const issues = validateRbacManifest(RBAC_MANIFEST);
+    const errors = issues.filter((issue) => issue.severity === 'error');
+    expect(errors).toEqual([]);
+  });
+
+  it('should register all clinical resources', () => {
+    const ids = schemas.map((s) => s.id);
+    expect(ids).toEqual([
+      'dashboard',
+      'patients',
+      'sessions',
+      'evolutions',
+      'family_records',
+      'recommendations',
+      'audit_logs',
+      'users',
+    ]);
   });
 });
