@@ -1,5 +1,6 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import {
   API_URL,
   provideFirebaseAdapter,
@@ -31,6 +32,16 @@ export const appConfig: ApplicationConfig = {
         placement: 'sidebar',
       },
       tour: CLINIC_TOUR,
+      pwaInstall: {
+        enabled: true,
+        label: 'Instalar app',
+        description: 'Instalar la aplicación en este dispositivo',
+        placement: 'sidebar',
+      },
+    }),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
     }),
     provideFirebaseAdapter(new AppFirebaseAuthAdapter()),
     { provide: API_URL, useValue: environment.apiUrl },
