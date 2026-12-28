@@ -25,6 +25,12 @@ export const RBAC_MANIFEST: RbacManifest = {
     'patients.create': ['staff', 'admin', 'superadmin'],
     'patients.update': ['staff', 'admin', 'superadmin'],
     'patients.delete': ['admin', 'superadmin'],
+    'patients.renew': ['staff', 'admin', 'superadmin'],
+
+    'packages.read': ['staff', 'admin', 'superadmin'],
+    'packages.create': ['staff', 'admin', 'superadmin'],
+    'packages.update': ['staff', 'admin', 'superadmin'],
+    'packages.delete': ['admin', 'superadmin'],
 
     'sessions.read': ['staff', 'admin', 'superadmin'],
     'sessions.create': ['staff', 'admin', 'superadmin'],

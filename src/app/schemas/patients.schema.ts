@@ -1,4 +1,5 @@
 import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+import { PACKAGE_SIZE_OPTIONS } from './packages.schema';
 
 export const THERAPY_OPTIONS = [
   { value: 'Terapia de Conducta', label: 'Terapia de Conducta' },
@@ -20,7 +21,7 @@ export const patientsSchema: ResourceSchema = {
     superadmin: 'Pacientes',
   },
   descriptionByRole: {
-    staff: 'Administra tus fichas clínicas y abre cada paciente para ver sus sesiones, evolución y acuerdos.',
+    staff: 'Administra tus fichas clínicas y abre cada paciente para ver sus paquetes, sesiones, evolución y acuerdos.',
     admin: 'Consulta y filtra las fichas clínicas registradas por todo el equipo.',
     superadmin: 'Consulta y filtra las fichas clínicas registradas por todo el equipo.',
   },
@@ -72,13 +73,55 @@ export const patientsSchema: ResourceSchema = {
     { key: 'weeklyFrequency', label: 'Veces / sem.', format: 'number', sortable: true },
     { key: 'active', label: 'Activo', format: 'boolean', sortable: true },
   ],
+  actions: [
+    {
+      id: 'renew',
+      name: 'renew',
+      type: 'trigger',
+      label: 'Renovar paquete',
+      submitLabel: 'Crear nuevo paquete',
+      surface: 'detail',
+      variant: 'primary',
+      fields: [
+        {
+          key: 'totalSessions',
+          type: 'dropdown',
+          label: 'Cantidad de sesiones',
+          required: true,
+          default: '8',
+          options: PACKAGE_SIZE_OPTIONS,
+          description: 'Requiere que el paquete activo no tenga sesiones pendientes ni reprogramadas.',
+        },
+        {
+          key: 'weeklyFrequency',
+          type: 'number',
+          label: 'Frecuencia semanal',
+          required: true,
+          default: 2,
+          validators: { min: 1, max: 6 },
+        },
+        {
+          key: 'startDate',
+          type: 'date',
+          label: 'Fecha de inicio',
+          required: true,
+        },
+        {
+          key: 'notes',
+          type: 'textarea',
+          label: 'Observaciones',
+          placeholder: 'Motivo de la renovación o acuerdos para este nuevo ciclo.',
+        },
+      ],
+    },
+  ],
   layout: {
     createMode: 'steps',
     editMode: 'tabs',
     sections: [
       { id: 'personal', label: 'Datos personales', description: 'Identificación y licenciada responsable.' },
       { id: 'objective', label: 'Motivo y objetivo', description: 'Tipo de terapia, diagnóstico y meta terapéutica.' },
-      { id: 'plan', label: 'Plan de terapia', description: 'Al crear un paquete se generan automáticamente sus sesiones.' },
+      { id: 'plan', label: 'Plan de terapia', description: 'Al crear se genera el Paquete #1 y sus sesiones. Para iniciar un nuevo ciclo usa «Renovar paquete» en la ficha.' },
     ],
   },
   detail: {
@@ -88,9 +131,23 @@ export const patientsSchema: ResourceSchema = {
     sections: [
       { id: 'personal', label: 'Datos personales', fields: ['fullName', 'birthDate', 'ageStage', 'therapistId'] },
       { id: 'objective', label: 'Motivo y objetivo', fields: ['therapyType', 'diagnosis', 'generalGoal'] },
-      { id: 'plan', label: 'Plan de terapia', fields: ['packageSessions', 'packageProgress', 'weeklyFrequency', 'startDate', 'active'] },
+      { id: 'plan', label: 'Plan de terapia', fields: ['activePackageLabel', 'packageProgress', 'packageSessions', 'weeklyFrequency', 'startDate', 'active'] },
     ],
     related: [
+      {
+        id: 'packages',
+        label: 'Paquetes',
+        resource: 'packages',
+        foreignKey: 'patientId',
+        allowCreate: false,
+        defaultSort: { field: 'packageNumber', dir: 'desc' },
+        columns: [
+          { key: 'label', label: 'Paquete' },
+          { key: 'startDate', label: 'Inicio', format: 'date' },
+          { key: 'progress', label: 'Avance' },
+          { key: 'status', label: 'Estado' },
+        ],
+      },
       {
         id: 'sessions',
         label: 'Sesiones y Plan',
@@ -101,9 +158,11 @@ export const patientsSchema: ResourceSchema = {
         defaultSort: { field: 'sessionNumber', dir: 'asc' },
         seedFields: {
           therapistId: '$parent.therapistId',
+          packageId: '$parent.activePackageId',
           sessionDate: '$today',
         },
         columns: [
+          { key: 'packageLabel', label: 'Paquete' },
           { key: 'sessionNumber', label: 'N°' },
           { key: 'sessionDate', label: 'Fecha', format: 'date' },
           { key: 'topic', label: 'Tema' },
@@ -213,14 +272,14 @@ export const patientsSchema: ResourceSchema = {
     { key: 'diagnosis', type: 'text', label: 'Diagnóstico o motivo de consulta', section: 'objective', width: 6 },
     { key: 'generalGoal', type: 'textarea', label: 'Objetivo general', description: 'Meta terapéutica principal visible al planificar y supervisar.', required: true, section: 'objective', width: 12 },
     {
-      key: 'packageSessions',
-      type: 'number',
-      label: 'Sesiones del plan',
-      description: 'Paquete habitual: 8, 16 o 24 sesiones (0 = modalidad individual). Al crear se generan las sesiones base.',
-      default: 8,
-      validators: { min: 0 },
+      key: 'activePackageLabel',
+      type: 'readonly-text',
+      label: 'Paquete activo',
+      description: 'Se actualiza al renovar el paquete desde la ficha del paciente.',
+      hiddenOn: 'create',
+      readonlyOn: 'always',
       section: 'plan',
-      width: 4,
+      width: 6,
     },
     {
       key: 'packageProgress',
@@ -230,19 +289,39 @@ export const patientsSchema: ResourceSchema = {
       hiddenOn: 'create',
       readonlyOn: 'always',
       section: 'plan',
+      width: 6,
+    },
+    {
+      key: 'packageSessions',
+      type: 'dropdown',
+      label: 'Sesiones del plan',
+      description: 'Definido por el paquete activo. Para iniciar un nuevo ciclo usa «Renovar paquete».',
+      default: '8',
+      readonlyOn: 'update',
+      options: PACKAGE_SIZE_OPTIONS,
+      section: 'plan',
       width: 4,
     },
     {
       key: 'weeklyFrequency',
       type: 'number',
       label: 'Frecuencia semanal',
-      description: 'Cantidad de sesiones por semana (1 a 6).',
+      description: 'Definido por el paquete activo. Para iniciar un nuevo ciclo usa «Renovar paquete».',
       default: 2,
+      readonlyOn: 'update',
       validators: { min: 1, max: 6 },
       section: 'plan',
       width: 4,
     },
-    { key: 'startDate', type: 'date', label: 'Fecha de inicio', section: 'plan', width: 4 },
+    {
+      key: 'startDate',
+      type: 'date',
+      label: 'Fecha de inicio',
+      description: 'Definido por el paquete activo. Para iniciar un nuevo ciclo usa «Renovar paquete».',
+      readonlyOn: 'update',
+      section: 'plan',
+      width: 4,
+    },
     { key: 'active', type: 'boolean', label: 'Paciente activo', default: true, section: 'plan', width: 6 },
   ],
 };

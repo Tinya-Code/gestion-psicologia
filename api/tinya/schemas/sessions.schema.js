@@ -5,6 +5,8 @@ export const sessions = schema('sessions', {
     id: string().primary().auto(),
     patientId: string().required(),
     therapistId: string().required(),
+    packageId: string(),
+    packageLabel: string(),
     sessionNumber: number().required().min(1),
     sessionDate: date(),
     objective: string(),

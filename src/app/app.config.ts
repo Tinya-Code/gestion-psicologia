@@ -23,6 +23,7 @@ export const appConfig: ApplicationConfig = {
       rbac: RBAC_MANIFEST,
       driver: 'gas',
       locale: 'es-PE',
+      idleTimeoutMinutes: 30,
       brand: { name: environment.appName || 'Gestión Terapéutica' },
       support: {
         whatsapp: '51924932128',

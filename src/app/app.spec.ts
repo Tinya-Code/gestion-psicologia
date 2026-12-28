@@ -29,6 +29,7 @@ describe('App', () => {
     expect(ids).toEqual([
       'dashboard',
       'patients',
+      'packages',
       'sessions',
       'evolutions',
       'family_records',

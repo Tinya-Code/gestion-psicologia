@@ -259,13 +259,39 @@ export const CLINIC_TOUR: TourConfig = {
         {
           id: 'pd-2',
           title: 'Pestañas clínicas',
-          body: 'Debajo de los datos generales encontrarás Sesiones y Plan, Evolución, Familia, Recomendaciones e Historial.',
-          actionHint: 'Puedes agregar sesiones, evoluciones, acuerdos o recomendaciones sin salir de la ficha.',
+          body: 'Debajo de los datos generales encontrarás Paquetes, Sesiones y Plan, Evolución, Familia, Recomendaciones e Historial.',
+          actionHint: 'Puedes abrir un paquete para ver sus sesiones aisladas por ciclo.',
         },
         {
           id: 'pd-3',
+          title: 'Renovar paquete',
+          body: 'Pulsa «Renovar paquete» en la barra de acciones para iniciar el siguiente ciclo (8, 12, 16, 24 sesiones o individual).',
+          actionHint: 'Para renovar, el paquete activo no debe tener sesiones Pendientes ni Reprogramadas (márcalas como Asistió o Faltó, o cancela el paquete).',
+        },
+        {
+          id: 'pd-4',
           title: 'Historial automático',
-          body: 'La pestaña Historial registra automáticamente los cambios y eventos clínicos relevantes del paciente.',
+          body: 'La pestaña Historial registra automáticamente los cambios, renovaciones y eventos clínicos relevantes del paciente.',
+        },
+      ],
+    },
+
+    // ── Paquetes ──────────────────────────────────────────────────────────
+    {
+      id: 'guide-packages',
+      routes: ['/packages', '/packages/:key'],
+      label: 'Guía de paquetes',
+      steps: [
+        {
+          id: 'pkg-1',
+          title: 'Ciclos por paciente',
+          body: 'Cada paquete agrupa sus propias sesiones y calcula su avance de forma independiente al historial de paquetes anteriores.',
+          actionHint: 'Usa las vistas Activos, Completados y Cancelados para filtrar rápido.',
+        },
+        {
+          id: 'pkg-2',
+          title: 'Regla de renovación',
+          body: 'Solo puede existir un paquete Activo por paciente. Si necesitas renovar con sesiones pendientes, primero resuelve su asistencia o cambia el estado a Cancelado.',
         },
       ],
     },

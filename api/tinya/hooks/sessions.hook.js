@@ -3,14 +3,27 @@ import { appendAuditLog, snippet } from '../lib/audit-helper.js';
 import {
   computePlanStatus,
   computeSessionTitle,
-  syncPatientProgress,
+  formatPackageShortLabel,
+  syncPackageAndPatientProgress,
 } from '../lib/clinical-helpers.js';
+
+function resolvePackage(storage, packageId, patient) {
+  if (!storage) return null;
+  const candidateId = packageId || patient?.activePackageId || '';
+  if (!candidateId) return null;
+  try {
+    const pkg = storage.get('packages', candidateId);
+    return pkg && pkg.deletedAt == null ? pkg : null;
+  } catch {
+    return null;
+  }
+}
 
 export const sessionsHook = hook('sessions', {
   beforeCreate({ data, storage }) {
     if (!data) return;
     data.planStatus = computePlanStatus(data.topic, data.activity);
-    data.sessionTitle = computeSessionTitle(data.sessionNumber, data.topic);
+    let pkgNumber = 0;
     if (storage && data.patientId) {
       try {
         const patient = storage.get('patients', data.patientId);
@@ -18,10 +31,17 @@ export const sessionsHook = hook('sessions', {
           if (!data.patientGoal) data.patientGoal = patient.generalGoal || '';
           if (!data.therapyType) data.therapyType = patient.therapyType || '';
         }
+        const pkg = resolvePackage(storage, data.packageId, patient);
+        if (pkg) {
+          data.packageId = pkg.id;
+          data.packageLabel = formatPackageShortLabel(pkg.packageNumber);
+          pkgNumber = Number(pkg.packageNumber) || 0;
+        }
       } catch {
-        // Safe fallback if patient lookup fails.
+        // Safe fallback if lookups fail.
       }
     }
+    data.sessionTitle = computeSessionTitle(data.sessionNumber, data.topic, pkgNumber);
   },
   beforeUpdate({ data, record, storage }) {
     if (!data || !record) return;
@@ -29,19 +49,28 @@ export const sessionsHook = hook('sessions', {
     const mergedActivity = data.activity !== undefined ? data.activity : record.activity;
     const mergedNumber =
       data.sessionNumber !== undefined ? data.sessionNumber : record.sessionNumber;
-    data.planStatus = computePlanStatus(mergedTopic, mergedActivity);
-    data.sessionTitle = computeSessionTitle(mergedNumber, mergedTopic);
-    if (storage && record.patientId && !record.patientGoal && !data.patientGoal) {
+    const mergedPackageId = data.packageId !== undefined ? data.packageId : record.packageId;
+
+    let pkgNumber = 0;
+    if (storage && record.patientId) {
       try {
         const patient = storage.get('patients', record.patientId);
-        if (patient) {
+        if (patient && !record.patientGoal && !data.patientGoal) {
           data.patientGoal = patient.generalGoal || '';
           data.therapyType = patient.therapyType || '';
+        }
+        const pkg = resolvePackage(storage, mergedPackageId, null);
+        if (pkg) {
+          data.packageLabel = formatPackageShortLabel(pkg.packageNumber);
+          pkgNumber = Number(pkg.packageNumber) || 0;
         }
       } catch {
         // Safe fallback.
       }
     }
+
+    data.planStatus = computePlanStatus(mergedTopic, mergedActivity);
+    data.sessionTitle = computeSessionTitle(mergedNumber, mergedTopic, pkgNumber);
   },
   afterCreate({ record, storage, runtime, user }) {
     if (!record) return;
@@ -52,15 +81,18 @@ export const sessionsHook = hook('sessions', {
       patientId: record.patientId,
       therapistId: record.therapistId,
       eventType: 'Sesión planificada',
-      description: `Sesión N° ${record.sessionNumber}: ${record.topic || 'Por planificar'} (${record.status || 'Pendiente'}).`,
+      description: `Sesión N° ${record.sessionNumber}${record.packageLabel ? ` (${record.packageLabel})` : ''}: ${record.topic || 'Por planificar'} (${record.status || 'Pendiente'}).`,
     });
     if (record.status === 'Asistió') {
-      syncPatientProgress(storage, record.patientId, runtime);
+      syncPackageAndPatientProgress(storage, record.patientId, record.packageId, runtime);
     }
   },
   afterUpdate({ record, previous, storage, runtime, user }) {
     if (!record) return;
     const statusChanged = Boolean(previous && previous.status !== record.status);
+    const packageChanged = Boolean(
+      previous && String(previous.packageId || '') !== String(record.packageId || ''),
+    );
     if (statusChanged) {
       appendAuditLog({
         storage,
@@ -69,7 +101,7 @@ export const sessionsHook = hook('sessions', {
         patientId: record.patientId,
         therapistId: record.therapistId,
         eventType: 'Asistencia actualizada',
-        description: `Sesión N° ${record.sessionNumber}: ${previous.status || 'Pendiente'} → ${record.status}.`,
+        description: `Sesión N° ${record.sessionNumber}${record.packageLabel ? ` (${record.packageLabel})` : ''}: ${previous.status || 'Pendiente'} → ${record.status}.`,
       });
     }
     if (record.feedback && (!previous || previous.feedback !== record.feedback)) {
@@ -83,13 +115,16 @@ export const sessionsHook = hook('sessions', {
         description: `Nueva indicación en sesión N° ${record.sessionNumber}: ${snippet(record.feedback)}`,
       });
     }
-    if (statusChanged) {
-      syncPatientProgress(storage, record.patientId, runtime);
+    if (packageChanged && previous?.packageId) {
+      syncPackageAndPatientProgress(storage, record.patientId, previous.packageId, runtime);
+    }
+    if (statusChanged || packageChanged) {
+      syncPackageAndPatientProgress(storage, record.patientId, record.packageId, runtime);
     }
   },
   afterDelete({ record, storage, runtime }) {
-    if (record?.patientId && record.status === 'Asistió') {
-      syncPatientProgress(storage, record.patientId, runtime);
+    if (record?.patientId) {
+      syncPackageAndPatientProgress(storage, record.patientId, record.packageId, runtime);
     }
   },
 });

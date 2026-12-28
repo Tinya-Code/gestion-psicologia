@@ -4,6 +4,7 @@ import {
   LucideHistory,
   LucideHome,
   LucideLayoutDashboard,
+  LucidePackage,
   LucideTrendingUp,
   LucideUserCog,
   LucideUsers,
@@ -15,6 +16,7 @@ import { authSchema } from './auth.schema';
 import { dashboardSchema } from './dashboard.schema';
 import { evolutionsSchema } from './evolutions.schema';
 import { familyRecordsSchema } from './family-records.schema';
+import { packagesSchema } from './packages.schema';
 import { patientsSchema } from './patients.schema';
 import { RBAC_MANIFEST } from './rbac.manifest';
 import { recommendationsSchema } from './recommendations.schema';
@@ -26,6 +28,7 @@ export { authSchema, RBAC_MANIFEST };
 export const schemas: ResourceSchema[] = [
   { ...dashboardSchema, icon: LucideLayoutDashboard },
   { ...patientsSchema, icon: LucideUsers },
+  { ...packagesSchema, icon: LucidePackage },
   { ...sessionsSchema, icon: LucideCalendarDays },
   { ...evolutionsSchema, icon: LucideTrendingUp },
   { ...familyRecordsSchema, icon: LucideHome },

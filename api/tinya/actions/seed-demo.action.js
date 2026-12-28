@@ -1,4 +1,10 @@
 import { action } from '@tinya-code/gas-admin';
+import {
+  computePlanStatus,
+  computeSessionTitle,
+  formatPackageShortLabel,
+  syncPackageAndPatientProgress,
+} from '../lib/clinical-helpers.js';
 
 const SEED_USERS = [
   {
@@ -175,7 +181,7 @@ function todayIso(runtime) {
 
 export const seedDemo = action('seed-demo', {
   access: ['root'],
-  run({ db, runtime }) {
+  run({ db, storage, runtime }) {
     const counts = {
       users: { created: 0, skipped: 0 },
       patients: { created: 0, skipped: 0 },
@@ -205,11 +211,6 @@ export const seedDemo = action('seed-demo', {
     const existingPatients = db.patients.list({ size: 200 }).rows || [];
     const patientsByName = new Map(existingPatients.map((p) => [String(p.fullName).trim().toLowerCase(), p]));
 
-    const existingSessions = db.sessions.list({ size: 200 }).rows || [];
-    const sessionKeys = new Set(
-      existingSessions.map((s) => `${String(s.patientId)}::${Number(s.sessionNumber)}`)
-    );
-
     const existingLogs = db.audit_logs.list({ size: 200 }).rows || [];
     const loggedPatientIds = new Set(
       existingLogs
@@ -230,22 +231,68 @@ export const seedDemo = action('seed-demo', {
       } else {
         const { ownerName: _owner, sessions: _sessions, ...patientData } = item;
         patientRecord = db.patients.create({ ...patientData, therapistId }).data;
+        // Re-read so activePackageId populated by patientsHook.afterCreate is visible.
+        patientRecord = db.patients.get(patientRecord.id) || patientRecord;
         patientsByName.set(pKey, patientRecord);
         counts.patients.created += 1;
       }
 
       const patientId = String(patientRecord.id);
+      const activePackageId = String(patientRecord.activePackageId || '');
+      const currentSessions = (
+        storage
+          ? storage.find('sessions', {
+              where: [{ field: 'patientId', op: 'eq', value: patientId }],
+            }) || []
+          : (db.sessions.list({ size: 200 }).rows || []).filter(
+              (s) => String(s.patientId) === patientId,
+            )
+      ).filter((s) => s && s.deletedAt == null);
+      const sessionByNumber = new Map(
+        currentSessions.map((s) => [Number(s.sessionNumber), s]),
+      );
 
-      // 3. Seed sessions (idempotent by patientId + sessionNumber)
+      // 3. Seed sessions (update auto-generated rows for Package #1 or create for Individual)
       for (const s of item.sessions) {
-        const sKey = `${patientId}::${Number(s.sessionNumber)}`;
-        if (sessionKeys.has(sKey)) {
-          counts.sessions.skipped += 1;
+        const existing = sessionByNumber.get(Number(s.sessionNumber));
+        if (existing) {
+          const isPlaceholder =
+            !String(existing.topic || '').trim() && !String(existing.activity || '').trim();
+          if (isPlaceholder && storage) {
+            storage.updateMany('sessions', [
+              {
+                ...existing,
+                id: existing.id,
+                sessionDate: s.sessionDate,
+                objective: s.objective || '',
+                topic: s.topic || '',
+                activity: s.activity || '',
+                status: s.status || 'Pendiente',
+                planStatus: computePlanStatus(s.topic, s.activity),
+                sessionTitle: computeSessionTitle(s.sessionNumber, s.topic, 1),
+                feedback: s.feedback || '',
+                observation: s.observation || '',
+                updatedAt: runtime.now(),
+              },
+            ]);
+            counts.sessions.created += 1;
+          } else {
+            counts.sessions.skipped += 1;
+          }
         } else {
-          db.sessions.create({ ...s, patientId, therapistId });
-          sessionKeys.add(sKey);
+          db.sessions.create({
+            ...s,
+            patientId,
+            therapistId,
+            packageId: activePackageId,
+            packageLabel: activePackageId ? formatPackageShortLabel(1) : '',
+          });
           counts.sessions.created += 1;
         }
+      }
+
+      if (storage) {
+        syncPackageAndPatientProgress(storage, patientId, activePackageId || null, runtime);
       }
 
       // 4. Seed initial audit log entry per patient
