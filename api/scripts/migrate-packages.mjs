@@ -59,9 +59,9 @@ async function main() {
   const setupData = await callRpc({ r: 'system', a: 'setup', params: {} });
   console.log('✓ system.setup OK:', JSON.stringify(setupData));
 
-  console.log('→ Running idempotent packages.backfill');
-  const backfillData = await callRpc({ r: 'packages.backfill', a: 'run', params: {} });
-  console.log('✓ packages.backfill OK:', JSON.stringify(backfillData));
+  console.log('→ Running idempotent packages-backfill');
+  const backfillData = await callRpc({ r: 'packages-backfill', a: 'run', params: {} });
+  console.log('✓ packages-backfill OK:', JSON.stringify(backfillData));
 }
 
 main().catch((err) => {
