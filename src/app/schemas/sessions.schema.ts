@@ -31,6 +31,13 @@ export const sessionsSchema: ResourceSchema = {
   navGroup: 'Atención Clínica',
   navOrder: 20,
   pageSize: 25,
+  printable: true,
+  savedViews: [
+    { id: 'to-plan', label: 'Por planificar', filters: { planStatus: 'Por planificar' } },
+    { id: 'pending', label: 'Pendientes', filters: { status: 'Pendiente' } },
+    { id: 'attended', label: 'Asistió', filters: { status: 'Asistió' } },
+    { id: 'with-feedback', label: 'Con indicaciones', nonEmptyFields: ['feedback'] },
+  ],
   quickEdit: ['sessionDate', 'status', 'topic', 'activity'],
   contextBanners: [
     {

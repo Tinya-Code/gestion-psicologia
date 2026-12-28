@@ -3,14 +3,29 @@ import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
 export const auditLogsSchema: ResourceSchema = {
   id: 'audit_logs',
   label: 'Evento',
-  labelPlural: 'Historial',
+  labelPlural: 'Historial Clínico',
+  description: 'Registro cronológico de altas, planificación, asistencia e indicaciones.',
   kind: 'collection',
-  hiddenInNav: true,
   navGroup: 'Atención Clínica',
   navOrder: 36,
+  printable: true,
+  access: { roles: ['admin', 'superadmin'] },
   permissions: { create: false, update: false, remove: false },
   uiViews: {
-    list: { type: 'list' },
+    list: {
+      type: 'timeline',
+      config: {
+        dateField: 'eventDate',
+        titleField: 'eventType',
+        bodyField: 'description',
+        actorField: 'actorName',
+        subtitleField: 'patientId',
+        badgeField: 'eventType',
+        sortDir: 'desc',
+        searchable: true,
+        filterByBadge: true,
+      },
+    },
     detail: { type: 'detail', path: ':key' },
   },
   endpoint: {
@@ -28,6 +43,7 @@ export const auditLogsSchema: ResourceSchema = {
   ],
   detail: {
     enabled: true,
+    printable: true,
     allowEdit: false,
     allowDelete: false,
     headerFields: ['eventType', 'eventDate'],
@@ -36,6 +52,14 @@ export const auditLogsSchema: ResourceSchema = {
     { key: 'eventDate', type: 'date', label: 'Fecha', readonly: true, width: 4 },
     { key: 'actorName', type: 'text', label: 'Usuario', readonly: true, width: 4 },
     { key: 'eventType', type: 'text', label: 'Evento', readonly: true, width: 4 },
+    {
+      key: 'patientId',
+      type: 'relation',
+      label: 'Paciente',
+      readonly: true,
+      source: { resource: 'patients', valueField: 'id', labelField: 'fullName' },
+      width: 6,
+    },
     { key: 'description', type: 'textarea', label: 'Descripción', readonly: true, width: 12 },
   ],
 };

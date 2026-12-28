@@ -28,6 +28,11 @@ export const patientsSchema: ResourceSchema = {
   navGroup: 'Atención Clínica',
   navOrder: 10,
   pageSize: 20,
+  printable: true,
+  savedViews: [
+    { id: 'active', label: 'Activos', filters: { active: 'yes' } },
+    { id: 'inactive', label: 'Inactivos', filters: { active: 'no' } },
+  ],
   postCreate: {
     mode: 'redirect_detail',
   },
@@ -63,7 +68,7 @@ export const patientsSchema: ResourceSchema = {
     { key: 'therapistId', label: 'Licenciada', sortable: true, roles: ['admin', 'superadmin'] },
     { key: 'ageStage', label: 'Edad / Etapa', sortable: true },
     { key: 'therapyType', label: 'Terapia', format: 'badge', sortable: true },
-    { key: 'packageProgress', label: 'Avance del plan', sortable: true },
+    { key: 'packageProgress', label: 'Avance del plan', format: 'progress', sortable: true },
     { key: 'weeklyFrequency', label: 'Veces / sem.', format: 'number', sortable: true },
     { key: 'active', label: 'Activo', format: 'boolean', sortable: true },
   ],
@@ -78,6 +83,7 @@ export const patientsSchema: ResourceSchema = {
   },
   detail: {
     enabled: true,
+    printable: true,
     headerFields: ['ageStage', 'therapyType', 'packageProgress', 'active'],
     sections: [
       { id: 'personal', label: 'Datos personales', fields: ['fullName', 'birthDate', 'ageStage', 'therapistId'] },
