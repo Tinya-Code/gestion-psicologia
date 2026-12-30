@@ -1,5 +1,5 @@
 import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
-import { PACKAGE_SIZE_OPTIONS } from './packages.schema';
+import { PACKAGE_SIZE_OPTIONS, SCHEDULE_PICKER_AVAILABILITY } from './packages.schema';
 
 export const THERAPY_OPTIONS = [
   { value: 'Terapia de Conducta', label: 'Terapia de Conducta' },
@@ -107,6 +107,19 @@ export const patientsSchema: ResourceSchema = {
           required: true,
         },
         {
+          key: 'schedule',
+          type: 'schedule-picker',
+          label: 'Programación por semanas (45 min)',
+          description: 'Opcional: elige las fechas y bloques exactos de 45 min para este nuevo paquete.',
+          slotStart: '08:00',
+          slotEnd: '14:00',
+          slotDurationMinutes: 45,
+          weekdays: [1, 2, 3, 4, 5, 6],
+          startDateField: 'startDate',
+          maxSelectionsField: 'totalSessions',
+          availability: SCHEDULE_PICKER_AVAILABILITY,
+        },
+        {
           key: 'notes',
           type: 'textarea',
           label: 'Observaciones',
@@ -165,6 +178,7 @@ export const patientsSchema: ResourceSchema = {
           { key: 'packageLabel', label: 'Paquete' },
           { key: 'sessionNumber', label: 'N°' },
           { key: 'sessionDate', label: 'Fecha', format: 'date' },
+          { key: 'startTime', label: 'Hora' },
           { key: 'topic', label: 'Tema' },
           { key: 'planStatus', label: 'Plan' },
           { key: 'status', label: 'Asistencia' },
@@ -321,6 +335,22 @@ export const patientsSchema: ResourceSchema = {
       readonlyOn: 'update',
       section: 'plan',
       width: 4,
+    },
+    {
+      key: 'schedule',
+      type: 'schedule-picker',
+      label: 'Programación por semanas (45 min)',
+      description: 'Toca una semana para elegir días y bloques de 45 min libres.',
+      hiddenOn: 'update',
+      slotStart: '08:00',
+      slotEnd: '14:00',
+      slotDurationMinutes: 45,
+      weekdays: [1, 2, 3, 4, 5, 6],
+      startDateField: 'startDate',
+      maxSelectionsField: 'packageSessions',
+      availability: SCHEDULE_PICKER_AVAILABILITY,
+      section: 'plan',
+      width: 12,
     },
     { key: 'active', type: 'boolean', label: 'Paciente activo', default: true, section: 'plan', width: 6 },
   ],

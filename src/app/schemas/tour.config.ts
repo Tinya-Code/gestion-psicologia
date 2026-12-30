@@ -203,8 +203,8 @@ export const CLINIC_TOUR: TourConfig = {
           id: 'ps-1',
           target: 'list:create',
           title: 'Registrar un paciente',
-          body: 'Pulsa «Crear Paciente» para completar datos personales, objetivo general y paquete de sesiones (8, 16, 24 o individual).',
-          actionHint: 'Al guardar, el sistema genera automáticamente el calendario base de sesiones.',
+          body: 'Pulsa «Crear Paciente» para completar datos personales, objetivo general, paquete (8, 12, 16, 24 o individual) y elegir los bloques de 45 min por semana.',
+          actionHint: 'Puedes usar «Copiar a semanas siguientes» para replicar rápido el horario saltando fechas ocupadas.',
         },
         {
           id: 'ps-2',
@@ -359,7 +359,7 @@ export const CLINIC_TOUR: TourConfig = {
           id: 'cs-1',
           target: 'calendar:toolbar',
           title: 'Cambiar período y vista',
-          body: 'Navega con las flechas o «Hoy» y alterna entre Mes, Semana, Día y Agenda desde el selector superior.',
+          body: 'Navega con las flechas o «Hoy» y alterna entre Día, 3 días, Semana (bloques de 45 min de 08:00 a 14:00), Mes y Agenda.',
         },
         {
           id: 'cs-2',
@@ -384,7 +384,7 @@ export const CLINIC_TOUR: TourConfig = {
           id: 'ca-1',
           target: 'calendar:toolbar',
           title: 'Vista de agenda del centro',
-          body: 'Alterna entre Mes, Semana, Día y Agenda para revisar la carga de sesiones y reprogramaciones.',
+          body: 'Alterna entre Día, 3 días, Semana (bloques de 45 min de 08:00 a 14:00), Mes y Agenda para revisar la carga de sesiones y reprogramaciones.',
         },
         {
           id: 'ca-2',

@@ -56,6 +56,7 @@ export const packagesHook = hook('packages', {
     delete data.totalSessions;
     delete data.weeklyFrequency;
     delete data.startDate;
+    delete data.schedule;
     delete data.label;
     delete data.progress;
 

@@ -51,6 +51,7 @@ export const renewPatientPackage = action('patients.renew', {
       totalSessions: Math.floor(totalSessions),
       weeklyFrequency: Math.floor(weeklyFrequency),
       startDate: startDate.slice(0, 10),
+      schedule: input?.schedule,
       notes,
       auditEventType: 'Renovación de paquete',
     });

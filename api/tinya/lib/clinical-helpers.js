@@ -1,3 +1,17 @@
+export const DEFAULT_SESSION_MINUTES = 45;
+
+export function computeEndTime(startTime, durationMinutes = DEFAULT_SESSION_MINUTES) {
+  const match = /^(\d{2}):(\d{2})/.exec(String(startTime ?? '').trim());
+  if (!match) return '';
+  const h = Number(match[1]);
+  const m = Number(match[2]);
+  if (!Number.isFinite(h) || !Number.isFinite(m) || h < 0 || h > 23 || m < 0 || m > 59) return '';
+  const total = h * 60 + m + durationMinutes;
+  const endH = String(Math.floor((total % 1440) / 60)).padStart(2, '0');
+  const endM = String(total % 60).padStart(2, '0');
+  return `${endH}:${endM}`;
+}
+
 export function computeAgeStage(birthDate, nowMs = Date.now()) {
   if (!birthDate) return '';
   const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(birthDate).trim());

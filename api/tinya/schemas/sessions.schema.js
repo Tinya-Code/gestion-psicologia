@@ -9,6 +9,8 @@ export const sessions = schema('sessions', {
     packageLabel: string(),
     sessionNumber: number().required().min(1),
     sessionDate: date(),
+    startTime: string(),
+    endTime: string(),
     objective: string(),
     topic: string(),
     activity: string(),

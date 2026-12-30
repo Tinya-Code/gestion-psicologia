@@ -1,5 +1,6 @@
 import { LucideCalendar } from '@lucide/angular';
 import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+import { CLINIC_SLOT_OPTIONS } from './packages.schema';
 
 const SESSION_STATUS_OPTIONS = [
   { value: 'Pendiente', label: 'Pendiente' },
@@ -38,7 +39,7 @@ export const sessionsSchema: ResourceSchema = {
     { id: 'attended', label: 'Asistió', filters: { status: 'Asistió' } },
     { id: 'with-feedback', label: 'Con indicaciones', nonEmptyFields: ['feedback'] },
   ],
-  quickEdit: ['sessionDate', 'status', 'topic', 'activity'],
+  quickEdit: ['sessionDate', 'startTime', 'status', 'topic', 'activity'],
   contextBanners: [
     {
       id: 'patient-goal',
@@ -72,10 +73,16 @@ export const sessionsSchema: ResourceSchema = {
       navIcon: LucideCalendar,
       config: {
         startField: 'sessionDate',
+        timeField: 'startTime',
+        endTimeField: 'endTime',
+        slotStart: '08:00',
+        slotEnd: '14:00',
+        slotDurationMinutes: 45,
+        visibleWeekdays: [1, 2, 3, 4, 5, 6],
         titleField: 'sessionTitle',
         subtitleField: 'patientId',
         colorField: 'status',
-        defaultView: 'month',
+        defaultView: 'week',
         interactive: true,
         allowCreate: true,
         createLabel: 'Programar sesión',
@@ -129,6 +136,7 @@ export const sessionsSchema: ResourceSchema = {
     { key: 'patientId', label: 'Paciente', sortable: true },
     { key: 'therapistId', label: 'Licenciada', sortable: true, roles: ['admin', 'superadmin'] },
     { key: 'sessionDate', label: 'Fecha', format: 'date', sortable: true },
+    { key: 'startTime', label: 'Hora', sortable: true },
     { key: 'topic', label: 'Tema', sortable: true },
     { key: 'planStatus', label: 'Planificación', format: 'badge', sortable: true },
     { key: 'status', label: 'Asistencia', format: 'badge', sortable: true },
@@ -198,6 +206,17 @@ export const sessionsSchema: ResourceSchema = {
     },
     { key: 'sessionNumber', type: 'number', label: 'Número de sesión', required: true, validators: { min: 1 }, default: 1, section: 'planning', width: 4 },
     { key: 'sessionDate', type: 'date', label: 'Fecha de sesión', required: true, section: 'planning', width: 4 },
+    { key: 'startTime', type: 'dropdown', label: 'Horario (45 min)', options: CLINIC_SLOT_OPTIONS, section: 'planning', width: 4 },
+    {
+      key: 'endTime',
+      type: 'readonly-text',
+      label: 'Hora fin',
+      description: 'Se calcula automáticamente sumando 45 minutos al horario de inicio.',
+      hiddenOn: 'create',
+      readonlyOn: 'always',
+      section: 'planning',
+      width: 4,
+    },
     { key: 'status', type: 'dropdown', label: 'Estado de asistencia', default: 'Pendiente', options: SESSION_STATUS_OPTIONS, section: 'planning', width: 4 },
     { key: 'objective', type: 'text', label: 'Objetivo de la sesión', section: 'planning', width: 6 },
     { key: 'topic', type: 'text', label: 'Tema', section: 'planning', width: 6 },

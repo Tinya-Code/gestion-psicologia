@@ -14,6 +14,29 @@ export const PACKAGE_SIZE_OPTIONS = [
   { value: '0', label: 'Individual (sin paquete)' },
 ];
 
+export const CLINIC_SLOT_OPTIONS = [
+  { value: '08:00', label: '08:00 – 08:45' },
+  { value: '08:45', label: '08:45 – 09:30' },
+  { value: '09:30', label: '09:30 – 10:15' },
+  { value: '10:15', label: '10:15 – 11:00' },
+  { value: '11:00', label: '11:00 – 11:45' },
+  { value: '11:45', label: '11:45 – 12:30' },
+  { value: '12:30', label: '12:30 – 13:15' },
+  { value: '13:15', label: '13:15 – 14:00' },
+];
+
+export const SCHEDULE_PICKER_AVAILABILITY = {
+  resource: 'sessions',
+  ownerField: 'therapistId',
+  ownerFilterKey: 'therapistId',
+  fallbackToUserId: true,
+  dateField: 'sessionDate',
+  timeField: 'startTime',
+  labelField: 'patientId',
+  statusField: 'status',
+  activeStatuses: ['Pendiente', 'Reprogramada'],
+};
+
 export const packagesSchema: ResourceSchema = {
   id: 'packages',
   label: 'Paquete',
@@ -115,6 +138,7 @@ export const packagesSchema: ResourceSchema = {
           'totalSessions',
           'weeklyFrequency',
           'startDate',
+          'schedule',
           'progress',
           'status',
         ],
@@ -138,6 +162,7 @@ export const packagesSchema: ResourceSchema = {
         columns: [
           { key: 'sessionNumber', label: 'N°' },
           { key: 'sessionDate', label: 'Fecha', format: 'date' },
+          { key: 'startTime', label: 'Hora' },
           { key: 'topic', label: 'Tema' },
           { key: 'planStatus', label: 'Plan' },
           { key: 'status', label: 'Asistencia' },
@@ -208,6 +233,22 @@ export const packagesSchema: ResourceSchema = {
       readonlyOn: 'update',
       section: 'summary',
       width: 4,
+    },
+    {
+      key: 'schedule',
+      type: 'schedule-picker',
+      label: 'Programación por semanas (45 min)',
+      description: 'Selecciona los días y horarios por semana en el calendario interactivo.',
+      readonlyOn: 'update',
+      slotStart: '08:00',
+      slotEnd: '14:00',
+      slotDurationMinutes: 45,
+      weekdays: [1, 2, 3, 4, 5, 6],
+      startDateField: 'startDate',
+      maxSelectionsField: 'totalSessions',
+      availability: SCHEDULE_PICKER_AVAILABILITY,
+      section: 'summary',
+      width: 12,
     },
     {
       key: 'status',

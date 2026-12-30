@@ -1,8 +1,10 @@
 import { hook } from '@tinya-code/gas-admin';
 import { appendAuditLog, snippet } from '../lib/audit-helper.js';
 import {
+  computeEndTime,
   computePlanStatus,
   computeSessionTitle,
+  DEFAULT_SESSION_MINUTES,
   formatPackageShortLabel,
   syncPackageAndPatientProgress,
 } from '../lib/clinical-helpers.js';
@@ -23,6 +25,9 @@ export const sessionsHook = hook('sessions', {
   beforeCreate({ data, storage }) {
     if (!data) return;
     data.planStatus = computePlanStatus(data.topic, data.activity);
+    if (data.startTime) {
+      data.endTime = computeEndTime(data.startTime, DEFAULT_SESSION_MINUTES);
+    }
     let pkgNumber = 0;
     if (storage && data.patientId) {
       try {
@@ -50,6 +55,9 @@ export const sessionsHook = hook('sessions', {
     const mergedNumber =
       data.sessionNumber !== undefined ? data.sessionNumber : record.sessionNumber;
     const mergedPackageId = data.packageId !== undefined ? data.packageId : record.packageId;
+    if (data.startTime !== undefined) {
+      data.endTime = data.startTime ? computeEndTime(data.startTime, DEFAULT_SESSION_MINUTES) : '';
+    }
 
     let pkgNumber = 0;
     if (storage && record.patientId) {

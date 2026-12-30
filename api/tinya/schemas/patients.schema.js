@@ -1,4 +1,4 @@
-import { schema, string, number, boolean, date } from '@tinya-code/gas-admin';
+import { schema, string, number, boolean, date, json } from '@tinya-code/gas-admin';
 
 export const patients = schema('patients', {
   fields: {
@@ -11,6 +11,7 @@ export const patients = schema('patients', {
     packageSessions: number().default(8).min(0),
     weeklyFrequency: number().default(2).min(1).max(6),
     startDate: date(),
+    schedule: json(),
     generalGoal: string().required(),
     ageStage: string(),
     activePackageId: string(),

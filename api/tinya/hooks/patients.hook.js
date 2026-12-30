@@ -51,6 +51,7 @@ export const patientsHook = hook('patients', {
       totalSessions: total,
       weeklyFrequency: freq,
       startDate: record.startDate,
+      schedule: record.schedule,
       notes: '',
       auditEventType: 'Alta de paciente',
       auditDescription: `Paciente registrado: ${record.fullName} (${record.therapyType}) con ${formatPackageLabel(1, total)}.`,
@@ -66,6 +67,7 @@ export const patientsHook = hook('patients', {
     delete data.packageSessions;
     delete data.weeklyFrequency;
     delete data.startDate;
+    delete data.schedule;
     delete data.activePackageId;
     delete data.activePackageLabel;
     delete data.packageProgress;

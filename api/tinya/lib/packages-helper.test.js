@@ -496,4 +496,47 @@ describe('packages & renewals (Option 3)', () => {
     syncPackageAndPatientProgress(storage, 'pat_legacy', null, runtime);
     assert.equal(storage.get('patients', 'pat_legacy').packageProgress, '1 de 4');
   });
+
+  it('creates sessions with exact dates, startTime, and +45 min endTime from schedule', () => {
+    const storage = createMemoryStorage();
+    const runtime = createMockRuntime();
+    const db = createMockDb(storage, runtime, {
+      patients: patientsHook,
+      packages: packagesHook,
+      sessions: sessionsHook,
+    });
+
+    const { data: patient } = db.patients.create(
+      {
+        fullName: 'Valentina Castro',
+        birthDate: '2019-07-10',
+        therapistId: 'usr_karen',
+        therapyType: 'Terapia de Lenguaje',
+        generalGoal: 'Comunicación funcional',
+        packageSessions: 2,
+        weeklyFrequency: 2,
+        startDate: '2026-12-28',
+        schedule: [
+          { date: '2026-12-28', startTime: '09:30' },
+          { date: '2026-12-30', startTime: '11:00' },
+        ],
+        active: true,
+      },
+      { user: staffUser },
+    );
+
+    const sessions = storage.find('sessions', {}).sort((a, b) => a.sessionNumber - b.sessionNumber);
+    assert.equal(sessions.length, 2);
+    assert.equal(sessions[0].sessionDate, '2026-12-28');
+    assert.equal(sessions[0].startTime, '09:30');
+    assert.equal(sessions[0].endTime, '10:15');
+    assert.equal(sessions[1].sessionDate, '2026-12-30');
+    assert.equal(sessions[1].startTime, '11:00');
+    assert.equal(sessions[1].endTime, '11:45');
+
+    // Updating startTime via sessionsHook recalculates endTime (+45 min).
+    db.sessions.update(sessions[0].id, { startTime: '13:15' }, { user: staffUser });
+    assert.equal(storage.get('sessions', sessions[0].id).endTime, '14:00');
+    assert.equal(Array.isArray(storage.get('packages', patient.activePackageId).schedule), true);
+  });
 });

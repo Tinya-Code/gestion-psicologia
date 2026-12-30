@@ -62,6 +62,8 @@ export const duplicateSession = action('sessions.duplicate', {
         packageLabel,
         sessionNumber: nextNumber,
         sessionDate: nextDate,
+        startTime: source.startTime || '',
+        endTime: source.endTime || '',
         objective: source.objective || '',
         topic: source.topic || '',
         activity: source.activity || '',

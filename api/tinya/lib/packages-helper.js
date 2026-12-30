@@ -1,8 +1,10 @@
 import { TinyaError } from '@tinya-code/gas-admin';
 import { actorDisplayName } from './audit-helper.js';
 import {
+  computeEndTime,
   computePackageProgress,
   computeSessionTitle,
+  DEFAULT_SESSION_MINUTES,
   formatPackageLabel,
   formatPackageShortLabel,
   generatePlanDates,
@@ -10,6 +12,33 @@ import {
   syncPackageAndPatientProgress,
   todayUtcIso,
 } from './clinical-helpers.js';
+
+export function normalizeSchedule(raw) {
+  let list = [];
+  if (Array.isArray(raw)) {
+    list = raw;
+  } else if (typeof raw === 'string' && raw.trim().startsWith('[')) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) list = parsed;
+    } catch {
+      return [];
+    }
+  }
+  const seen = new Set();
+  const out = [];
+  for (const item of list) {
+    const date = String(item?.date ?? '').trim().slice(0, 10);
+    const startTime = String(item?.startTime ?? '').trim().slice(0, 5);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(startTime)) continue;
+    const key = `${date}|${startTime}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ date, startTime });
+  }
+  out.sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime));
+  return out;
+}
 
 export function withLock(runtime, fn, timeoutMs = 15000) {
   if (typeof runtime?.lock === 'function') {
@@ -82,10 +111,35 @@ export function computeNextPackageNumber(storage, patientId) {
 
 export function buildSessionRowsForPackage({ runtime, now, patient, pkg }) {
   const total = Math.max(0, Math.floor(Number(pkg.totalSessions) || 0));
-  if (total === 0) return [];
-  const dates = generatePlanDates(pkg.startDate, total, pkg.weeklyFrequency);
+  const schedule = normalizeSchedule(pkg.schedule);
   const shortLabel = formatPackageShortLabel(pkg.packageNumber);
-  return dates.map((sessionDate, idx) => {
+
+  const plannedSlots = [];
+  if (schedule.length > 0) {
+    const limit = total > 0 ? Math.min(total, schedule.length) : schedule.length;
+    for (let i = 0; i < limit; i++) {
+      plannedSlots.push({
+        sessionDate: schedule[i].date,
+        startTime: schedule[i].startTime,
+        endTime: computeEndTime(schedule[i].startTime, DEFAULT_SESSION_MINUTES),
+      });
+    }
+    if (total > plannedSlots.length) {
+      const remaining = total - plannedSlots.length;
+      const lastDate = plannedSlots[plannedSlots.length - 1].sessionDate;
+      const extraDates = generatePlanDates(lastDate, remaining + 1, pkg.weeklyFrequency).slice(1);
+      for (const sessionDate of extraDates) {
+        plannedSlots.push({ sessionDate, startTime: '', endTime: '' });
+      }
+    }
+  } else if (total > 0) {
+    const dates = generatePlanDates(pkg.startDate, total, pkg.weeklyFrequency);
+    for (const sessionDate of dates) {
+      plannedSlots.push({ sessionDate, startTime: '', endTime: '' });
+    }
+  }
+
+  return plannedSlots.map((slot, idx) => {
     const sessionNumber = idx + 1;
     const id =
       typeof runtime?.uuid === 'function'
@@ -98,7 +152,9 @@ export function buildSessionRowsForPackage({ runtime, now, patient, pkg }) {
       packageId: pkg.id,
       packageLabel: shortLabel,
       sessionNumber,
-      sessionDate,
+      sessionDate: slot.sessionDate,
+      startTime: slot.startTime,
+      endTime: slot.endTime,
       objective: '',
       topic: '',
       activity: '',
@@ -150,6 +206,7 @@ export function createPackageAndSessions({
   totalSessions,
   weeklyFrequency,
   startDate,
+  schedule,
   notes,
   auditEventType = 'Renovación de paquete',
   auditDescription,
@@ -165,8 +222,14 @@ export function createPackageAndSessions({
       const activeToClose = assertNoUnresolvedActivePackage(storage, patient.id);
       const nextNumber = computeNextPackageNumber(storage, patient.id);
       const total = Math.max(0, Math.floor(Number(totalSessions) || 0));
+      const cleanSchedule = normalizeSchedule(schedule);
       const freq = Math.min(Math.max(Math.floor(Number(weeklyFrequency) || 2), 1), 6);
-      const cleanStartDate = startDate && String(startDate).trim() ? String(startDate).trim() : todayUtcIso(now);
+      const cleanStartDate =
+        cleanSchedule.length > 0 && (!startDate || !String(startDate).trim())
+          ? cleanSchedule[0].date
+          : startDate && String(startDate).trim()
+            ? String(startDate).trim()
+            : todayUtcIso(now);
       const label = formatPackageLabel(nextNumber, total);
       const progress = computePackageProgress(0, total);
       const pkgId =
@@ -193,6 +256,7 @@ export function createPackageAndSessions({
         totalSessions: total,
         weeklyFrequency: freq,
         startDate: cleanStartDate,
+        schedule: cleanSchedule,
         status: 'Activo',
         progress,
         notes: String(notes ?? '').trim(),
