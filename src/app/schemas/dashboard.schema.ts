@@ -86,6 +86,16 @@ export const dashboardSchema: ResourceSchema = {
       width: 4,
       mobileWidth: 6,
     },
+        {
+      type: 'metric-card',
+      key: 'packagesToRenewCount',
+      label: 'Por renovar',
+      hint: 'Paquetes con 2 o menos sesiones',
+      icon: LucideClipboardList,
+      accent: 'yellow',
+      width: 4,
+      mobileWidth: 6,
+    },
     {
       type: 'callout',
       key: 'reminderText',
@@ -130,16 +140,6 @@ export const dashboardSchema: ResourceSchema = {
       action: { label: 'Ver pacientes', routeTemplate: '/patients?f_therapistId={id}' },
       width: 12,
       mobileWidth: 12,
-    },
-    {
-      type: 'metric-card',
-      key: 'packagesToRenewCount',
-      label: 'Por renovar',
-      hint: 'Paquetes con 2 o menos sesiones',
-      icon: LucideClipboardList,
-      accent: 'yellow',
-      width: 4,
-      mobileWidth: 6,
     },
     {
       type: 'record-list',

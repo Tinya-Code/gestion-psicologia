@@ -24,6 +24,31 @@ export const users = schema('users', {
     },
   },
   options: { timestamps: true, softDelete: true, cache: true },
+  onDelete: [
+    {
+      resource: 'patients',
+      foreignKey: 'therapistId',
+      action: 'restrict',
+      message: 'Esta licenciada tiene pacientes asignados. Reasigna sus pacientes antes de eliminarla.',
+    },
+    {
+      resource: 'sessions',
+      foreignKey: 'therapistId',
+      action: 'restrict',
+      where: { status: ['Pendiente', 'Reprogramada'] },
+      message: 'Esta licenciada tiene sesiones pendientes o reprogramadas.',
+    },
+    {
+      resource: 'system_push_tokens',
+      foreignKey: 'userId',
+      action: 'cascade',
+    },
+    {
+      resource: 'system_notifications',
+      foreignKey: 'recipientId',
+      action: 'cascade',
+    },
+  ],
   access: {
     read: ['staff', 'admin', 'superadmin'],
     create: ['admin', 'superadmin'],

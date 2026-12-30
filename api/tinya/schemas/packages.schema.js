@@ -25,6 +25,20 @@ export const packages = schema('packages', {
     },
   },
   options: { timestamps: true, softDelete: true, cache: true },
+  onDelete: [
+    {
+      resource: 'sessions',
+      foreignKey: 'packageId',
+      action: 'restrict',
+      where: { status: ['Asistió', 'Faltó'] },
+      message: 'Este paquete tiene sesiones con asistencia registrada. Márcalo como Cancelado en lugar de eliminarlo.',
+    },
+    {
+      resource: 'sessions',
+      foreignKey: 'packageId',
+      action: 'cascade',
+    },
+  ],
   access: {
     read: ['staff', 'admin', 'superadmin'],
     create: ['staff', 'admin', 'superadmin'],

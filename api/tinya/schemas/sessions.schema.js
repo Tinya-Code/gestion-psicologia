@@ -38,6 +38,14 @@ export const sessions = schema('sessions', {
     },
   },
   options: { timestamps: true, softDelete: true, cache: true },
+  onDelete: [
+    {
+      resource: 'system_notifications',
+      foreignKey: 'recordId',
+      action: 'cascade',
+      where: { resource: 'sessions' },
+    },
+  ],
   notifications: [
     {
       id: 'session-feedback',

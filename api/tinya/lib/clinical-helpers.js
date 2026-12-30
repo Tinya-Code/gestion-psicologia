@@ -178,8 +178,22 @@ export function syncPackageAndPatientProgress(storage, patientId, packageId, run
         }) || []
       ).filter((p) => p && p.deletedAt == null);
 
-      // Legacy fallback when no package rows exist yet (pre-backfill).
+      // Legacy fallback when no package rows exist yet (pre-backfill),
+      // or clear stale mirrored fields when the last package was deleted.
       if (patientPackages.length === 0) {
+        if (patient.activePackageId) {
+          storage.updateMany('patients', [
+            {
+              ...patient,
+              id: patient.id,
+              activePackageId: '',
+              activePackageLabel: '',
+              packageProgress: 'Sin paquete activo',
+              updatedAt: now,
+            },
+          ]);
+          return;
+        }
         const attended = patientSessions.filter((s) => s.status === 'Asistió').length;
         const nextProgress = computePackageProgress(attended, patient.packageSessions);
         if (patient.packageProgress !== nextProgress) {
