@@ -10,11 +10,12 @@ export const patientDossierDoc = defineDocument({
       kind: 'title',
       text: 'Ficha Clínica Integral',
       subtitle: '{record.fullName} · {record.therapyType}',
+      divider: false,
     },
     {
       kind: 'kv',
       columns: 2,
-      variant: 'boxed',
+      variant: 'panel',
       items: [
         { label: 'Paciente', value: '{record.fullName}' },
         { label: 'Fecha de nacimiento', value: '{record.birthDate}', format: 'date' },
@@ -89,7 +90,7 @@ export const patientDossierDoc = defineDocument({
             { header: 'Paquete', field: 'packageLabel', width: '62pt' },
             { header: 'N°', field: 'sessionNumber', width: '28pt', align: 'center' },
             { header: 'Fecha', field: 'sessionDate', width: '62pt', format: 'date' },
-            { header: 'Horario', template: '{startTime} - {endTime}', width: '72pt', align: 'center' },
+            { header: 'Horario', template: '{startTime} – {endTime}', width: '72pt', align: 'center' },
             { header: 'Tema', field: 'topic', width: '*' },
             {
               header: 'Estado',
@@ -170,7 +171,7 @@ export const patientDossierDoc = defineDocument({
     },
     {
       kind: 'spacer',
-      height: 10,
+      height: 16,
     },
     {
       kind: 'signature',

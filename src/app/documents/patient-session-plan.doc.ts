@@ -10,11 +10,12 @@ export const patientSessionPlanDoc = defineDocument({
       kind: 'title',
       text: 'Plan de Sesiones',
       subtitle: '{record.fullName} · {record.activePackageLabel}',
+      divider: false,
     },
     {
       kind: 'kv',
       columns: 2,
-      variant: 'boxed',
+      variant: 'panel',
       items: [
         { label: 'Paciente', value: '{record.fullName}' },
         { label: 'Terapia', value: '{record.therapyType}' },
@@ -41,16 +42,16 @@ export const patientSessionPlanDoc = defineDocument({
           compact: true,
           emptyText: 'Sin sesiones planificadas.',
           columns: [
-            { header: 'Paq.', field: 'packageLabel', width: '50pt' },
+            { header: 'Paq.', field: 'packageLabel', width: '62pt' },
             { header: 'N°', field: 'sessionNumber', width: '24pt', align: 'center' },
             { header: 'Fecha', field: 'sessionDate', width: '58pt', format: 'date' },
-            { header: 'Horario', template: '{startTime} - {endTime}', width: '68pt', align: 'center' },
-            { header: 'Tema', field: 'topic', width: '*' },
+            { header: 'Horario', template: '{startTime} – {endTime}', width: '68pt', align: 'center' },
+            { header: 'Tema', field: 'topic', width: '98pt' },
             { header: 'Actividad', field: 'activity', width: '*' },
             {
               header: 'Estado',
               field: 'status',
-              width: '72pt',
+              width: '74pt',
               align: 'center',
               format: 'badge',
               toneMap: {
@@ -66,7 +67,7 @@ export const patientSessionPlanDoc = defineDocument({
     },
     {
       kind: 'spacer',
-      height: 10,
+      height: 16,
     },
     {
       kind: 'signature',

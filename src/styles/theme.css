@@ -1,18 +1,36 @@
 @theme {
+  /* Clinical brand & atmosphere */
   --color-primary: #123b70;
   --color-on-primary: #ffffff;
+  --color-clinic-teal: #1e6466;
   --color-accent: #28639e;
   --color-accent-text: #123b70;
-  --color-neutral: #526176;
-  --color-neutral-light: #8190a3;
+
+  /* Calm cool-tinted clinical surfaces & borders (light mode; dark.css overrides under data-theme='dark') */
   --color-surface: #ffffff;
   --color-surface-raised: #f4f7fb;
+  --color-surface-subtle: #eaf0f7;
+  --color-border: #dce5f0;
+
+  /* Clinical semantic states */
   --color-danger: #c0392b;
   --color-success: #21845d;
   --color-warning: #a86b12;
   --color-info: #28639e;
-  --font-display: 'Inter', system-ui, sans-serif;
+
+  /* Retrocompatible neutral aliases */
+  --color-neutral: #526176;
+  --color-neutral-light: #8190a3;
+
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --text-label: 0.875rem;
   --text-help: 0.75rem;
   --text-section: 1.125rem;
+
+  /* Friendly clinical geometry overrides (Layer 6 knobs from @tinya-code/gas-admin-ui) */
+  --radius-control: 0.625rem;
+  --radius-overlay: 0.875rem;
+  --radius-card: 1rem;
 }

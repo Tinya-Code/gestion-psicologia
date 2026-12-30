@@ -28,7 +28,10 @@ export const appConfig: ApplicationConfig = {
       driver: 'gas',
       locale: 'es-PE',
       idleTimeoutMinutes: 30,
-      brand: { name: environment.appName || 'Gestión Terapéutica' },
+      brand: {
+        name: environment.appName || 'Gestión Terapéutica',
+        logoUrl: '/icons/icon-192x192.png',
+      },
       support: {
         whatsapp: '51924932128',
         message: 'Hola, necesito soporte con el panel de gestión terapéutica.',

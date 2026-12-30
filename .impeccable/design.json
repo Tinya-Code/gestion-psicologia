@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T16:15:00.000Z",
+  "title": "Design System: Gestión Terapéutica",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Clinical Navy",
+        "canonical": "#123b70",
+        "tonalRamp": [
+          "#091d38",
+          "#0e2a4d",
+          "#123b70",
+          "#1e5191",
+          "#3a6fb0",
+          "#6c97cc",
+          "#aec6e4",
+          "#e8eff8"
+        ]
+      },
+      "on-primary": {
+        "role": "primary",
+        "displayName": "On Primary",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9",
+          "#ffffff"
+        ]
+      },
+      "clinic-teal": {
+        "role": "secondary",
+        "displayName": "Therapeutic Teal",
+        "canonical": "#1e6466",
+        "tonalRamp": [
+          "#0d2e30",
+          "#134244",
+          "#1e6466",
+          "#2c8285",
+          "#4ca39e",
+          "#82c2be",
+          "#bce0de",
+          "#e8f4f3"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Cerulean Link",
+        "canonical": "#28639e",
+        "tonalRamp": [
+          "#102a45",
+          "#183e66",
+          "#205082",
+          "#28639e",
+          "#4b82ba",
+          "#7ca6d1",
+          "#b3cde6",
+          "#e7f0f9"
+        ]
+      },
+      "surface-canvas": {
+        "role": "neutral",
+        "displayName": "Pure Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9",
+          "#ffffff"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Mist Backdrop",
+        "canonical": "#f4f7fb",
+        "tonalRamp": [
+          "#1d2633",
+          "#303d52",
+          "#475875",
+          "#657999",
+          "#8d9fb8",
+          "#bac6d6",
+          "#dce5f0",
+          "#f4f7fb"
+        ]
+      },
+      "surface-subtle": {
+        "role": "neutral",
+        "displayName": "Calm Slate Wash",
+        "canonical": "#eaf0f7",
+        "tonalRamp": [
+          "#1d2633",
+          "#303d52",
+          "#475875",
+          "#657999",
+          "#8d9fb8",
+          "#bac6d6",
+          "#dce5f0",
+          "#eaf0f7"
+        ]
+      },
+      "border-clinical": {
+        "role": "neutral",
+        "displayName": "Hairline Ice",
+        "canonical": "#dce5f0",
+        "tonalRamp": [
+          "#1d2633",
+          "#303d52",
+          "#475875",
+          "#657999",
+          "#8d9fb8",
+          "#bac6d6",
+          "#dce5f0",
+          "#eef3f9"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Clinical Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#334155",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#e2e8f0"
+        ]
+      },
+      "status-attended": {
+        "role": "semantic",
+        "displayName": "Asistió",
+        "canonical": "#21845d",
+        "tonalRamp": [
+          "#0d3626",
+          "#145239",
+          "#1b6b4b",
+          "#21845d",
+          "#3fa37b",
+          "#71bfa0",
+          "#b0dccb",
+          "#e3f4ed"
+        ]
+      },
+      "status-pending": {
+        "role": "semantic",
+        "displayName": "Pendiente",
+        "canonical": "#a86b12",
+        "tonalRamp": [
+          "#422a06",
+          "#66400a",
+          "#87560e",
+          "#a86b12",
+          "#cc892b",
+          "#e3ab5d",
+          "#f1cfa0",
+          "#fcf0de"
+        ]
+      },
+      "status-rescheduled": {
+        "role": "semantic",
+        "displayName": "Reprogramada",
+        "canonical": "#28639e",
+        "tonalRamp": [
+          "#102a45",
+          "#183e66",
+          "#205082",
+          "#28639e",
+          "#4b82ba",
+          "#7ca6d1",
+          "#b3cde6",
+          "#e7f0f9"
+        ]
+      },
+      "status-missed": {
+        "role": "semantic",
+        "displayName": "Faltó",
+        "canonical": "#c0392b",
+        "tonalRamp": [
+          "#4a1611",
+          "#702119",
+          "#962d22",
+          "#c0392b",
+          "#d95b4e",
+          "#e68a80",
+          "#f2bdb7",
+          "#fce9e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Login Headline",
+        "purpose": "Editorial welcome statement on desktop sign-in."
+      },
+      "page": {
+        "displayName": "Page Title",
+        "purpose": "Resource headings across authenticated routes."
+      },
+      "section": {
+        "displayName": "Section Title",
+        "purpose": "Form sections, overlays, and supervision blocks."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Clinical notes, objectives, and activity plans."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form controls, navigation links, and buttons."
+      },
+      "help": {
+        "displayName": "Help",
+        "purpose": "Hints, timestamps, and badge copy."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flat-rest",
+        "value": "none",
+        "purpose": "Patient cards, schedule grids, session tables, and supervision panels."
+      },
+      {
+        "name": "login-card",
+        "value": "0 1px 3px 0 rgb(15 23 42 / 0.08)",
+        "purpose": "Focused Google-only sign-in card."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "purpose": "Button and input state feedback."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Inherited from @tinya-code/gas-admin-ui."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Google Sign-In Button",
+      "kind": "button",
+      "refersTo": "login-google-button",
+      "description": "44px Google-only sign-in trigger respecting light and dark tokens.",
+      "html": "<button type=\"button\" class=\"ds-clinic-google\">Continuar con Google</button>",
+      "css": ".ds-clinic-google { display: inline-flex; min-height: 2.75rem; width: 100%; align-items: center; justify-content: center; gap: 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.625rem; background: #ffffff; color: #0f172a; padding: 0.75rem 1rem; font-size: 0.875rem; font-weight: 500; cursor: pointer; } .ds-clinic-google:hover { background: #eaf0f7; border-color: #64748b; } .ds-clinic-google:focus-visible { outline: 2px solid #123b70; outline-offset: 2px; }"
+    },
+    {
+      "name": "Attendance Badge · Asistió",
+      "kind": "chip",
+      "refersTo": "status-attended-badge",
+      "description": "Consistent attendance status pill used across tables, calendars, and PDFs.",
+      "html": "<span class=\"ds-clinic-attended\">Asistió</span>",
+      "css": ".ds-clinic-attended { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid rgb(33 132 93 / 0.3); background: #e3f4ed; color: #145239; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 500; }"
+    },
+    {
+      "name": "Attendance Badge · Pendiente",
+      "kind": "chip",
+      "refersTo": "status-pending-badge",
+      "description": "Upcoming or uncompleted session status pill.",
+      "html": "<span class=\"ds-clinic-pending\">Pendiente</span>",
+      "css": ".ds-clinic-pending { display: inline-flex; align-items: center; border-radius: 9999px; border: 1px solid rgb(168 107 18 / 0.35); background: #fcf0de; color: #66400a; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; }"
+    },
+    {
+      "name": "Clinical Panel Card",
+      "kind": "card",
+      "refersTo": "clinical-card",
+      "description": "Calm bordered container resting on #f4f7fb backdrop.",
+      "html": "<article class=\"ds-clinic-card\"><h3>Objetivo general</h3><p>Fortalecer la comprensión auditiva de instrucciones de dos pasos.</p></article>",
+      "css": ".ds-clinic-card { border: 1px solid #dce5f0; border-radius: 1rem; background: #ffffff; color: #0f172a; padding: 1.25rem; } .ds-clinic-card h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; color: #123b70; } .ds-clinic-card p { margin: 0; font-size: 0.875rem; color: #334155; line-height: 1.45; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Calm Clinical Desk",
+    "overview": "Gestión Terapéutica is the Layer 2 domain identity layered directly on top of the white-label engine contract in `@tinya-code/gas-admin-ui/DESIGN.md`. It serves speech, behavior, occupational, learning, and psychology specialists who plan weekly therapy sessions from phones and tablets on Saturdays, alongside a Clinical Director who supervises progress and leaves structured feedback from desktop.\n\nRather than feeling sterile or bureaucratic like legacy hospital software, the interface pairs calm, cool-tinted clinical surfaces (`#F4F7FB` / `#EAF0F7`) with trustworthy institutional navy (`#123B70`) and restrained therapeutic teal (`#1E6466`) reserved strictly for identity atmosphere on the login view. Every operational invariant—WCAG AA contrast, keyboard navigation, reduced-motion safety, clean edges, and tabular numerals—is inherited intact from Layer 1.\n\nThe same visual grammar extends onto paper through `@tinya-code/doc-engine@0.2.0`: PDF dossiers and session plans mirror `#123B70`, static embedded `Inter` TTF fonts, unified metadata panels, and the institutional mark so exported files look like authentic clinical records.",
+    "keyCharacteristics": [
+      "Inherits all accessibility, motion, and clean-edge invariants from `@tinya-code/gas-admin-ui`",
+      "Cool, calm surface progression anchored by Clinical Navy (`#123B70`)",
+      "Single-purpose therapeutic teal (`#1E6466`) confined to the login atmosphere",
+      "Friendly rounded controls (`10px`) and comfortable density built for Saturday mobile/tablet planning",
+      "Strict screen-to-paper continuity using embedded `Inter` TTF fonts and 2-zone PDF letterheads"
+    ],
+    "rules": [
+      {
+        "name": "The Clinical Calm Rule",
+        "body": "Keep 90% of authenticated screens on `#FFFFFF` and `#F4F7FB`; reserve solid `#123B70` for primary actions and active navigation so patient goals and director feedback carry visual focus.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teal Atmosphere Rule",
+        "body": "Keep Therapeutic Teal (`#1E6466`) exclusively inside the login brand canvas so it never competes with operational status colors or primary CTAs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper-Screen Continuity Rule",
+        "body": "Printed PDFs share the app's rounded panel feel (`radius: 6pt`), `#123B70` accent, `Inter` typography, and institutional mark (`/icons/icon-192x192.png`) with zero sharp bars overlapping curved corners.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do express all app-level styling through `src/styles/theme.css` tokens so dark mode (`:root[data-theme='dark']`) works automatically across every route including login.",
+      "Do embed static `Inter` TTF fonts from `public/fonts/` in `AppDocumentRendererAdapter` so printed PDFs match the web UI and preserve `·`, `–`, and `—`.",
+      "Do include the brand logo (`/icons/icon-192x192.png`) in both `appConfig.brand` and `clinicalLayout.header`.",
+      "Do visually inspect rendered PDF pages at high resolution via `tinya-doc-design` before shipping document template changes."
+    ],
+    "donts": [
+      "Don't hardcode raw Tailwind slate/white/red utilities inside custom pages like login—use `--color-surface*`, `--color-text*`, `--color-border*`, and `--color-danger-*`.",
+      "Don't re-introduce eyebrow pill kickers or decorative `blur-3xl` glow blobs on operational or sign-in screens.",
+      "Don't fork `@tinya-code/gas-admin-ui` components for clinic-specific styling; dial tokens in `theme.css` or propose generic engine enhancements instead.",
+      "Don't allow `title.divider: true` underneath a `letterhead` that already draws a divider."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "dc54e9d223fd9636cf25d4dcb0f0451af2f027348e31bc1c1089589c0b5e3138"
+  }
+}

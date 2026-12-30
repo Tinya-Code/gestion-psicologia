@@ -13,31 +13,21 @@ const LOGIN_PATH = '/login';
 
 /**
  * Pantalla de acceso Google-only con estética serena orientada a equipos de
- * psicología y terapia. Reutiliza los servicios y contratos de `gas-admin-ui`.
+ * psicología y terapia. Reutiliza los tokens semánticos (claro/oscuro) y
+ * contratos de `@tinya-code/gas-admin-ui`.
  */
 @Component({
   selector: 'app-clinic-login',
   template: `
-    <main class="grid min-h-[100dvh] grid-cols-1 bg-[#f4f7f9] lg:grid-cols-12">
-      <!-- Panel editorial con atmósfera de calma clínica -->
+    <main class="grid min-h-[100dvh] grid-cols-1 bg-surface-raised lg:grid-cols-12">
+      <!-- Panel editorial con atmósfera clínica serena -->
       <section
         aria-label="Presentación de la plataforma"
-        class="relative hidden overflow-hidden bg-gradient-to-br from-[#0e2a4d] via-[#154563] to-[#1e6466] p-12 text-white lg:col-span-7 lg:flex lg:flex-col lg:justify-between xl:p-16"
+        class="relative hidden overflow-hidden bg-gradient-to-br from-[#0e2a4d] via-[#123b70] to-[#1e6466] p-12 text-white lg:col-span-7 lg:flex lg:flex-col lg:justify-between xl:p-16"
       >
-        <!-- Formas orgánicas difuminadas -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-[#4ca39e]/20 blur-3xl"
-        ></div>
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -bottom-32 -left-20 size-[28rem] rounded-full bg-[#5b9bd5]/15 blur-3xl"
-        ></div>
-
-        <!-- Líneas orgánicas sutiles -->
         <svg
           aria-hidden="true"
-          class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
+          class="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]"
           viewBox="0 0 800 900"
           fill="none"
           preserveAspectRatio="xMidYMid slice"
@@ -45,55 +35,54 @@ const LOGIN_PATH = '/login';
           <path
             d="M-80 260C120 180 260 360 460 280C660 200 760 90 920 150"
             stroke="white"
-            stroke-width="1.5"
+            stroke-width="1.4"
           />
           <path
             d="M-100 390C110 310 270 500 490 410C710 320 790 210 940 270"
             stroke="white"
-            stroke-width="1.2"
+            stroke-width="1.1"
           />
           <path
             d="M-60 560C160 470 300 660 520 570C740 480 820 390 960 460"
             stroke="white"
-            stroke-width="1"
+            stroke-width="0.9"
           />
-          <circle cx="620" cy="220" r="140" stroke="white" stroke-width="0.9" />
+          <circle cx="620" cy="220" r="140" stroke="white" stroke-width="0.8" />
           <circle cx="620" cy="220" r="195" stroke="white" stroke-width="0.6" />
         </svg>
 
         <div class="relative z-10 flex items-center gap-3">
           <div
-            class="flex size-10 items-center justify-center rounded-xl border border-white/25 bg-white/10 backdrop-blur-sm"
+            class="flex size-10 items-center justify-center overflow-hidden rounded-overlay border border-white/25 bg-white/10"
             aria-hidden="true"
           >
-            <svg class="size-5 text-white" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 20c4.4 0 8-3.6 8-8 0-3.7-2.5-6.8-6-7.7-.5 2.4-2.2 4.3-4.6 5.1C6.8 10.2 5 12.6 5 15.4 5 18 7.9 20 12 20Z"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M12 20v-6.5c0-1.4.8-2.7 2-3.3"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-              />
-            </svg>
+            @if (brand().logoUrl; as logo) {
+              <img [src]="logo" alt="" class="size-7 rounded object-contain" />
+            } @else {
+              <svg class="size-5 text-white" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 20c4.4 0 8-3.6 8-8 0-3.7-2.5-6.8-6-7.7-.5 2.4-2.2 4.3-4.6 5.1C6.8 10.2 5 12.6 5 15.4 5 18 7.9 20 12 20Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M12 20v-6.5c0-1.4.8-2.7 2-3.3"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                />
+              </svg>
+            }
           </div>
-          <span class="text-sm font-medium tracking-wide text-white/90">
+          <span class="text-sm font-medium tracking-wide text-white/95">
             {{ brand().name }}
           </span>
         </div>
 
         <div class="relative z-10 max-w-xl">
-          <span
-            class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium tracking-wide text-teal-50 backdrop-blur-sm"
-          >
-            Espacio clínico confidencial
-          </span>
-          <h2 class="mt-6 font-display text-4xl leading-tight font-semibold tracking-tight text-white xl:text-[2.75rem]">
+          <h2 class="font-display text-4xl leading-tight font-semibold tracking-tight text-white">
             Acompañamiento terapéutico con claridad y calma
           </h2>
           <p class="mt-4 text-base leading-relaxed text-slate-100/85">
@@ -156,39 +145,42 @@ const LOGIN_PATH = '/login';
       </section>
 
       <!-- Columna de autenticación -->
-      <section class="relative flex flex-col items-center justify-center px-6 py-12 lg:col-span-5">
-        <!-- Encabezado compacto solo visible en móvil -->
+      <section class="relative flex flex-col items-center justify-center px-6 py-12 py-[max(2rem,env(safe-area-inset-top))] lg:col-span-5">
         <div
-          class="mb-8 flex w-full max-w-sm items-center gap-3 rounded-2xl bg-gradient-to-r from-[#0e2a4d] to-[#1e6466] px-5 py-4 text-white shadow-sm lg:hidden"
+          class="mb-8 flex w-full max-w-sm items-center gap-3 rounded-card bg-gradient-to-r from-[#0e2a4d] via-[#123b70] to-[#1e6466] px-5 py-4 text-white shadow-sm lg:hidden"
         >
           <div
-            class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/15"
+            class="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-control bg-white/15"
             aria-hidden="true"
           >
-            <svg class="size-5 text-white" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 20c4.4 0 8-3.6 8-8 0-3.7-2.5-6.8-6-7.7-.5 2.4-2.2 4.3-4.6 5.1C6.8 10.2 5 12.6 5 15.4 5 18 7.9 20 12 20Z"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            @if (brand().logoUrl; as logo) {
+              <img [src]="logo" alt="" class="size-6 rounded object-contain" />
+            } @else {
+              <svg class="size-5 text-white" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 20c4.4 0 8-3.6 8-8 0-3.7-2.5-6.8-6-7.7-.5 2.4-2.2 4.3-4.6 5.1C6.8 10.2 5 12.6 5 15.4 5 18 7.9 20 12 20Z"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            }
           </div>
           <div class="min-w-0">
             <p class="truncate text-sm font-semibold">{{ brand().name }}</p>
-            <p class="text-xs text-teal-50/85">Espacio clínico confidencial</p>
+            <p class="text-xs text-slate-100/85">Acceso para equipo terapéutico</p>
           </div>
         </div>
 
-        <div class="w-full max-w-sm rounded-2xl border border-slate-200/80 bg-white p-8 shadow-sm">
+        <div class="w-full max-w-sm rounded-card border border-border bg-surface p-8 shadow-sm">
           <div class="flex flex-col items-center text-center">
             <div
-              class="flex size-12 items-center justify-center rounded-2xl bg-[#eaf3f3] text-[#15525b]"
+              class="flex size-12 items-center justify-center overflow-hidden rounded-overlay bg-primary-soft text-primary"
               aria-hidden="true"
             >
               @if (brand().logoUrl; as logo) {
-                <img [src]="logo" [alt]="brand().name" class="size-8 rounded object-contain" />
+                <img [src]="logo" [alt]="brand().name" class="size-9 rounded object-contain" />
               } @else {
                 <svg class="size-6" viewBox="0 0 24 24" fill="none">
                   <path
@@ -208,10 +200,10 @@ const LOGIN_PATH = '/login';
               }
             </div>
 
-            <h1 class="mt-4 font-display text-2xl font-semibold tracking-tight text-slate-900">
+            <h1 class="mt-4 font-display text-2xl font-semibold tracking-tight text-text">
               {{ brand().name }}
             </h1>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            <p class="mt-2 text-sm leading-relaxed text-text-secondary">
               Inicia sesión con tu cuenta autorizada de Google
             </p>
           </div>
@@ -221,14 +213,14 @@ const LOGIN_PATH = '/login';
             id="btn-login-google"
             [disabled]="loading()"
             (click)="loginWithGoogle()"
-            class="mt-7 flex w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-800 shadow-xs transition-colors hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#154563] disabled:cursor-not-allowed disabled:opacity-60"
+            class="mt-7 flex min-h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-control border border-border-input bg-surface px-4 py-3 text-sm font-medium text-text shadow-xs transition-[background-color,border-color] hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-60"
           >
             @if (loading()) {
               <span
                 aria-hidden="true"
-                class="size-4 animate-spin rounded-full border-2 border-slate-300 border-t-[#154563]"
+                class="size-4 animate-spin rounded-full border-2 border-border-input border-t-primary"
               ></span>
-              <span>Conectando con Google...</span>
+              <span>Conectando con Google…</span>
             } @else {
               <svg aria-hidden="true" class="size-5 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -255,24 +247,24 @@ const LOGIN_PATH = '/login';
           @if (error(); as message) {
             <p
               role="alert"
-              class="mt-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+              class="mt-4 rounded-overlay border border-danger/30 bg-danger-soft px-3.5 py-2.5 text-sm text-danger-text"
             >
               {{ message }}
             </p>
           }
 
-          <p class="mt-5 text-center text-xs leading-relaxed text-slate-500">
+          <p class="mt-5 text-center text-xs leading-relaxed text-text-muted">
             Solo las cuentas habilitadas por la dirección clínica pueden acceder al panel.
           </p>
 
           @if (supportHref(); as href) {
-            <div class="mt-6 border-t border-slate-100 pt-5 text-center text-xs text-slate-500">
+            <div class="mt-6 border-t border-border pt-5 text-center text-xs text-text-muted">
               <span>¿Necesitas ayuda para ingresar?</span>
               <a
                 [href]="href"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="ml-1 font-medium text-[#15525b] underline-offset-2 hover:text-[#0e2a4d] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#154563]"
+                class="ml-1 font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Escribir a soporte
               </a>
