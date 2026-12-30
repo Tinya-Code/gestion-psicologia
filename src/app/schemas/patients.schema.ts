@@ -1,4 +1,6 @@
 import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
+import { patientDossierDoc } from '../documents/patient-dossier.doc';
+import { patientSessionPlanDoc } from '../documents/patient-session-plan.doc';
 import { PACKAGE_SIZE_OPTIONS, SCHEDULE_PICKER_AVAILABILITY } from './packages.schema';
 
 export const THERAPY_OPTIONS = [
@@ -141,6 +143,22 @@ export const patientsSchema: ResourceSchema = {
     enabled: true,
     printable: true,
     headerFields: ['ageStage', 'therapyType', 'packageProgress', 'active'],
+    documents: [
+      {
+        id: 'patient-dossier',
+        label: 'Ficha clínica completa',
+        filename: 'ficha-{record.fullName}-{today}.pdf',
+        includeRelated: ['packages', 'sessions', 'evolutions', 'family', 'recommendations'],
+        template: patientDossierDoc,
+      },
+      {
+        id: 'patient-session-plan',
+        label: 'Plan de sesiones',
+        filename: 'plan-{record.fullName}-{today}.pdf',
+        includeRelated: ['sessions'],
+        template: patientSessionPlanDoc,
+      },
+    ],
     sections: [
       { id: 'personal', label: 'Datos personales', fields: ['fullName', 'birthDate', 'ageStage', 'therapistId'] },
       { id: 'objective', label: 'Motivo y objetivo', fields: ['therapyType', 'diagnosis', 'generalGoal'] },

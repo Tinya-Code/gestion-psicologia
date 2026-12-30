@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import {
   API_URL,
+  provideDocumentAdapter,
   provideFirebaseAdapter,
   provideGasAdmin,
   providePushAdapter,
@@ -11,6 +12,7 @@ import {
 import { environment } from '../environments/environment';
 import { AppFirebaseAuthAdapter } from './auth/firebase-auth.adapter';
 import { AppFirebasePushAdapter } from './auth/firebase-push.adapter';
+import { AppDocumentRendererAdapter } from './documents/document-renderer.adapter';
 import { routes } from './app.routes';
 import { authSchema, RBAC_MANIFEST, schemas } from './schemas/registry';
 import { CLINIC_TOUR } from './schemas/tour.config';
@@ -57,6 +59,7 @@ export const appConfig: ApplicationConfig = {
     }),
     provideFirebaseAdapter(new AppFirebaseAuthAdapter()),
     providePushAdapter(new AppFirebasePushAdapter()),
+    provideDocumentAdapter(new AppDocumentRendererAdapter()),
     { provide: API_URL, useValue: environment.apiUrl },
   ],
 };
