@@ -5,6 +5,13 @@ export const project = {
     timezone: 'America/Lima',
     spreadsheetName: 'Gestión Terapéutica — Base Clínica',
   },
+  notifications: {
+    enabled: true,
+    push: {
+      provider: 'fcm',
+      serviceAccountProp: 'FIREBASE_SERVICE_ACCOUNT',
+    },
+  },
   auth: {
     roles: ['public', 'staff', 'admin', 'superadmin', 'root'],
     usersResource: 'users',

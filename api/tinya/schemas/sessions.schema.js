@@ -38,6 +38,27 @@ export const sessions = schema('sessions', {
     },
   },
   options: { timestamps: true, softDelete: true, cache: true },
+  notifications: [
+    {
+      id: 'session-feedback',
+      on: 'afterUpdate',
+      when: {
+        field: 'feedback',
+        changed: true,
+        nonEmpty: true,
+        actorRoles: ['admin', 'superadmin'],
+      },
+      recipientField: 'therapistId',
+      excludeActor: true,
+      type: 'session.feedback',
+      title: 'Nueva indicación de Dirección',
+      body: 'Dirección dejó una indicación en la Sesión N° {sessionNumber}.',
+      pushTitle: 'Nueva indicación de Dirección',
+      pushBody: 'Tienes una nueva indicación en una sesión. Ábrela en la app para ver el detalle.',
+      link: '/sessions/{id}',
+      channels: ['in_app', 'push'],
+    },
+  ],
   access: {
     read: ['staff', 'admin', 'superadmin'],
     create: ['staff', 'admin', 'superadmin'],
