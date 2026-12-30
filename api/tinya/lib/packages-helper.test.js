@@ -534,9 +534,29 @@ describe('packages & renewals (Option 3)', () => {
     assert.equal(sessions[1].startTime, '11:00');
     assert.equal(sessions[1].endTime, '11:45');
 
-    // Updating startTime via sessionsHook recalculates endTime (+45 min).
+    // Updating startTime via sessionsHook recalculates endTime (+45 min) when omitted.
     db.sessions.update(sessions[0].id, { startTime: '13:15' }, { user: staffUser });
     assert.equal(storage.get('sessions', sessions[0].id).endTime, '14:00');
     assert.equal(Array.isArray(storage.get('packages', patient.activePackageId).schedule), true);
+
+    // Explicit custom endTime (e.g. 60 min evaluation) is preserved.
+    db.sessions.update(
+      sessions[0].id,
+      { startTime: '09:30', endTime: '10:30' },
+      { user: staffUser },
+    );
+    assert.equal(storage.get('sessions', sessions[0].id).startTime, '09:30');
+    assert.equal(storage.get('sessions', sessions[0].id).endTime, '10:30');
+
+    // Invalid time range (endTime <= startTime) is rejected.
+    assert.throws(
+      () =>
+        db.sessions.update(
+          sessions[0].id,
+          { startTime: '10:30', endTime: '10:00' },
+          { user: staffUser },
+        ),
+      (err) => err.code === 'VALIDATION_FAILED',
+    );
   });
 });

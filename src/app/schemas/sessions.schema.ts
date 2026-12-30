@@ -1,6 +1,6 @@
 import { LucideCalendar } from '@lucide/angular';
 import type { ResourceSchema } from '@tinya-code/gas-admin-ui';
-import { CLINIC_SLOT_OPTIONS } from './packages.schema';
+import { SCHEDULE_PICKER_AVAILABILITY } from './packages.schema';
 
 const SESSION_STATUS_OPTIONS = [
   { value: 'Pendiente', label: 'Pendiente' },
@@ -39,7 +39,7 @@ export const sessionsSchema: ResourceSchema = {
     { id: 'attended', label: 'Asistió', filters: { status: 'Asistió' } },
     { id: 'with-feedback', label: 'Con indicaciones', nonEmptyFields: ['feedback'] },
   ],
-  quickEdit: ['sessionDate', 'startTime', 'status', 'topic', 'activity'],
+  quickEdit: ['sessionDate', 'startTime', 'endTime', 'status', 'topic', 'activity'],
   contextBanners: [
     {
       id: 'patient-goal',
@@ -79,6 +79,7 @@ export const sessionsSchema: ResourceSchema = {
         slotEnd: '14:00',
         slotDurationMinutes: 45,
         visibleWeekdays: [1, 2, 3, 4, 5, 6],
+        filterFields: ['therapistId'],
         titleField: 'sessionTitle',
         subtitleField: 'patientId',
         colorField: 'status',
@@ -204,16 +205,41 @@ export const sessionsSchema: ResourceSchema = {
       section: 'planning',
       width: 6,
     },
-    { key: 'sessionNumber', type: 'number', label: 'Número de sesión', required: true, validators: { min: 1 }, default: 1, section: 'planning', width: 4 },
+    { key: 'sessionNumber', type: 'number', label: 'Número de sesión', required: true, readonlyOn: 'update', validators: { min: 1 }, default: 1, section: 'planning', width: 4 },
+    {
+      key: '_slotPicker',
+      type: 'schedule-picker',
+      mode: 'single',
+      omitFromPayload: true,
+      label: 'Disponibilidad en calendario',
+      buttonLabel: 'Elegir en calendario',
+      description: 'Abre el calendario semanal para ver turnos libres y autocompletar fecha y horario (+45 min).',
+      dateField: 'sessionDate',
+      startTimeField: 'startTime',
+      endTimeField: 'endTime',
+      excludeRecordIdField: 'id',
+      slotStart: '08:00',
+      slotEnd: '14:00',
+      slotDurationMinutes: 45,
+      weekdays: [1, 2, 3, 4, 5, 6],
+      availability: SCHEDULE_PICKER_AVAILABILITY,
+      section: 'planning',
+      width: 12,
+    },
     { key: 'sessionDate', type: 'date', label: 'Fecha de sesión', required: true, section: 'planning', width: 4 },
-    { key: 'startTime', type: 'dropdown', label: 'Horario (45 min)', options: CLINIC_SLOT_OPTIONS, section: 'planning', width: 4 },
+    {
+      key: 'startTime',
+      type: 'time',
+      label: 'Hora inicio',
+      description: 'Se completa desde el calendario o puedes ajustarla manualmente.',
+      section: 'planning',
+      width: 4,
+    },
     {
       key: 'endTime',
-      type: 'readonly-text',
+      type: 'time',
       label: 'Hora fin',
-      description: 'Se calcula automáticamente sumando 45 minutos al horario de inicio.',
-      hiddenOn: 'create',
-      readonlyOn: 'always',
+      description: 'Se autocompleta a +45 min; modifícala si la sesión tiene otra duración.',
       section: 'planning',
       width: 4,
     },

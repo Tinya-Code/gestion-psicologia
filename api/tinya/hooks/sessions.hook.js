@@ -1,4 +1,4 @@
-import { hook } from '@tinya-code/gas-admin';
+import { hook, TinyaError } from '@tinya-code/gas-admin';
 import { appendAuditLog, snippet } from '../lib/audit-helper.js';
 import {
   computeEndTime,
@@ -7,7 +7,23 @@ import {
   DEFAULT_SESSION_MINUTES,
   formatPackageShortLabel,
   syncPackageAndPatientProgress,
+  timeToMinutes,
 } from '../lib/clinical-helpers.js';
+
+function assertValidTimeRange(startTime, endTime) {
+  const startStr = String(startTime ?? '').trim();
+  const endStr = String(endTime ?? '').trim();
+  if (!startStr || !endStr) return;
+  const startMins = timeToMinutes(startStr);
+  const endMins = timeToMinutes(endStr);
+  if (startMins !== null && endMins !== null && endMins <= startMins) {
+    throw new TinyaError(
+      'VALIDATION_FAILED',
+      'La hora de fin debe ser posterior a la hora de inicio.',
+      [{ field: 'endTime', message: 'Debe ser posterior a la hora de inicio.' }],
+    );
+  }
+}
 
 function resolvePackage(storage, packageId, patient) {
   if (!storage) return null;
@@ -25,9 +41,10 @@ export const sessionsHook = hook('sessions', {
   beforeCreate({ data, storage }) {
     if (!data) return;
     data.planStatus = computePlanStatus(data.topic, data.activity);
-    if (data.startTime) {
+    if (data.startTime && !String(data.endTime ?? '').trim()) {
       data.endTime = computeEndTime(data.startTime, DEFAULT_SESSION_MINUTES);
     }
+    assertValidTimeRange(data.startTime, data.endTime);
     let pkgNumber = 0;
     if (storage && data.patientId) {
       try {
@@ -55,9 +72,18 @@ export const sessionsHook = hook('sessions', {
     const mergedNumber =
       data.sessionNumber !== undefined ? data.sessionNumber : record.sessionNumber;
     const mergedPackageId = data.packageId !== undefined ? data.packageId : record.packageId;
+    const hasExplicitEnd =
+      data.endTime !== undefined && String(data.endTime ?? '').trim() !== '';
     if (data.startTime !== undefined) {
-      data.endTime = data.startTime ? computeEndTime(data.startTime, DEFAULT_SESSION_MINUTES) : '';
+      if (!data.startTime) {
+        if (!hasExplicitEnd) data.endTime = '';
+      } else if (!hasExplicitEnd) {
+        data.endTime = computeEndTime(data.startTime, DEFAULT_SESSION_MINUTES);
+      }
     }
+    const mergedStart = data.startTime !== undefined ? data.startTime : record.startTime;
+    const mergedEnd = data.endTime !== undefined ? data.endTime : record.endTime;
+    assertValidTimeRange(mergedStart, mergedEnd);
 
     let pkgNumber = 0;
     if (storage && record.patientId) {

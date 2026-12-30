@@ -32,6 +32,7 @@ export const SCHEDULE_PICKER_AVAILABILITY = {
   fallbackToUserId: true,
   dateField: 'sessionDate',
   timeField: 'startTime',
+  endTimeField: 'endTime',
   labelField: 'patientId',
   statusField: 'status',
   activeStatuses: ['Pendiente', 'Reprogramada'],
