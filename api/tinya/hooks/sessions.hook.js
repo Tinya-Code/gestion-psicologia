@@ -25,20 +25,28 @@ function assertValidTimeRange(startTime, endTime) {
   }
 }
 
-function resolvePackage(storage, packageId, patient) {
+function logHookWarning(runtime, context, err) {
+  runtime?.log?.('warn', 'sessions_hook_lookup_failed', {
+    context,
+    error: err && err.message ? err.message : String(err),
+  });
+}
+
+function resolvePackage(storage, packageId, patient, runtime) {
   if (!storage) return null;
   const candidateId = packageId || patient?.activePackageId || '';
   if (!candidateId) return null;
   try {
     const pkg = storage.get('packages', candidateId);
     return pkg && pkg.deletedAt == null ? pkg : null;
-  } catch {
+  } catch (err) {
+    logHookWarning(runtime, 'resolvePackage', err);
     return null;
   }
 }
 
 export const sessionsHook = hook('sessions', {
-  beforeCreate({ data, storage }) {
+  beforeCreate({ data, storage, runtime }) {
     if (!data) return;
     data.planStatus = computePlanStatus(data.topic, data.activity);
     if (data.startTime && !String(data.endTime ?? '').trim()) {
@@ -53,19 +61,19 @@ export const sessionsHook = hook('sessions', {
           if (!data.patientGoal) data.patientGoal = patient.generalGoal || '';
           if (!data.therapyType) data.therapyType = patient.therapyType || '';
         }
-        const pkg = resolvePackage(storage, data.packageId, patient);
+        const pkg = resolvePackage(storage, data.packageId, patient, runtime);
         if (pkg) {
           data.packageId = pkg.id;
           data.packageLabel = formatPackageShortLabel(pkg.packageNumber);
           pkgNumber = Number(pkg.packageNumber) || 0;
         }
-      } catch {
-        // Safe fallback if lookups fail.
+      } catch (err) {
+        logHookWarning(runtime, 'beforeCreate', err);
       }
     }
     data.sessionTitle = computeSessionTitle(data.sessionNumber, data.topic, pkgNumber);
   },
-  beforeUpdate({ data, record, storage }) {
+  beforeUpdate({ data, record, storage, runtime }) {
     if (!data || !record) return;
     const mergedTopic = data.topic !== undefined ? data.topic : record.topic;
     const mergedActivity = data.activity !== undefined ? data.activity : record.activity;
@@ -93,13 +101,13 @@ export const sessionsHook = hook('sessions', {
           data.patientGoal = patient.generalGoal || '';
           data.therapyType = patient.therapyType || '';
         }
-        const pkg = resolvePackage(storage, mergedPackageId, null);
+        const pkg = resolvePackage(storage, mergedPackageId, null, runtime);
         if (pkg) {
           data.packageLabel = formatPackageShortLabel(pkg.packageNumber);
           pkgNumber = Number(pkg.packageNumber) || 0;
         }
-      } catch {
-        // Safe fallback.
+      } catch (err) {
+        logHookWarning(runtime, 'beforeUpdate', err);
       }
     }
 
