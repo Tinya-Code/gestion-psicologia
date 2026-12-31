@@ -149,6 +149,17 @@ export const sessionsHook = hook('sessions', {
         description: `Nueva indicación en sesión N° ${record.sessionNumber}: ${snippet(record.feedback)}`,
       });
     }
+    if (record.observation && (!previous || previous.observation !== record.observation)) {
+      appendAuditLog({
+        storage,
+        runtime,
+        user,
+        patientId: record.patientId,
+        therapistId: record.therapistId,
+        eventType: 'Observación de Dirección',
+        description: `Nueva observación en sesión N° ${record.sessionNumber}: ${snippet(record.observation)}`,
+      });
+    }
     if (packageChanged && previous?.packageId) {
       syncPackageAndPatientProgress(storage, record.patientId, previous.packageId, runtime);
     }

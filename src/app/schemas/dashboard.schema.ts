@@ -111,12 +111,12 @@ export const dashboardSchema: ResourceSchema = {
     {
       type: 'record-list',
       key: 'feedbackItems',
-      label: 'Indicaciones de Dirección por revisar',
+      label: 'Indicaciones y observaciones de Dirección',
       columns: [
         { key: 'patientName', label: 'Paciente' },
         { key: 'sessionLabel', label: 'Sesión' },
         { key: 'sessionDate', label: 'Fecha', format: 'date' },
-        { key: 'feedback', label: 'Feedback' },
+        { key: 'feedback', label: 'Indicación / Observación' },
       ],
       roles: ['staff'],
       capability: 'dashboard.staff',

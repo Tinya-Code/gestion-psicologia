@@ -29,7 +29,7 @@
     "@angular/service-worker": "^22.3.4",
     "@lucide/angular": "^1.96.0",
     "@tinya-code/doc-engine": "^0.2.0",
-    "@tinya-code/gas-admin-ui": "0.2.0-alpha.83",
+    "@tinya-code/gas-admin-ui": "0.2.0-alpha.84",
     "chart.js": "^4.6.4",
     "firebase": "^13.5.1",
     "jsqr": "^1.4.0",

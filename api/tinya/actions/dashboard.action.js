@@ -52,8 +52,10 @@ export const dashboard = action('dashboard', {
     const pendingPlans = visibleSessions.filter(
       (s) => !String(s.topic ?? '').trim() || !String(s.activity ?? '').trim(),
     ).length;
-    const feedbackSessions = visibleSessions.filter((s) =>
-      Boolean(s.feedback && String(s.feedback).trim()),
+    const feedbackSessions = visibleSessions.filter(
+      (s) =>
+        Boolean(s.feedback && String(s.feedback).trim()) ||
+        Boolean(s.observation && String(s.observation).trim()),
     );
     const feedbackCount = feedbackSessions.length;
 
@@ -124,8 +126,10 @@ export const dashboard = action('dashboard', {
             patientsCount: assignedPatients.length,
             sessionsCount: therapistSessions.length,
             pendingPlansCount,
-            feedbackCount: therapistSessions.filter((s) =>
-              Boolean(s.feedback && String(s.feedback).trim()),
+            feedbackCount: therapistSessions.filter(
+              (s) =>
+                Boolean(s.feedback && String(s.feedback).trim()) ||
+                Boolean(s.observation && String(s.observation).trim()),
             ).length,
           };
         });
@@ -156,12 +160,15 @@ export const dashboard = action('dashboard', {
 
     const feedbackItems = feedbackSessions.slice(0, 8).map((s) => {
       const patient = patientById.get(String(s.patientId));
+      const fb = String(s.feedback || '').trim();
+      const obs = String(s.observation || '').trim();
+      const combined = fb && obs ? `${fb} · Obs: ${obs}` : fb || obs;
       return {
         id: s.id,
         patientName: patient?.fullName || 'Paciente',
         sessionLabel: s.sessionTitle || `S${s.sessionNumber || '?'} · ${s.topic || 'Por planificar'}`,
         sessionDate: s.sessionDate || '',
-        feedback: String(s.feedback || '').trim(),
+        feedback: combined,
       };
     });
 
