@@ -4,6 +4,6 @@
   "type": "module",
   "private": true,
   "dependencies": {
-    "@tinya-code/gas-admin": "^3.5.2"
+    "@tinya-code/gas-admin": "^3.5.3"
   }
 }
