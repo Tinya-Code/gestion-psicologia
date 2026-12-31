@@ -22,7 +22,7 @@ export const CLINIC_TOUR: TourConfig = {
       roles: ['staff'],
       title: '1. Tu Resumen',
       body: 'Consulta cuántos pacientes tienes activos, cuántas sesiones están por planificar y si Dirección dejó indicaciones pendientes por revisar.',
-      actionHint: 'Haz clic en «Abrir sesión» en el bloque de indicaciones para ir directo al ajuste.',
+      actionHint: 'Haz clic directamente sobre cualquier fila del bloque de indicaciones para abrir la sesión.',
     },
     {
       id: 'staff-patients',
@@ -67,6 +67,14 @@ export const CLINIC_TOUR: TourConfig = {
       title: 'Soporte y guías por vista',
       body: 'Si tienes dudas técnicas puedes escribirnos por WhatsApp desde aquí. Repite este recorrido cuando quieras con «Guía rápida».',
       actionHint: 'Recuerda: cada pantalla tiene su propia «Guía de esta vista» detallada.',
+    },
+    {
+      id: 'staff-notifications-install',
+      target: 'notifications-trigger',
+      roles: ['staff'],
+      title: 'Notificaciones y acceso como app',
+      body: 'Aquí recibirás alertas cada vez que Dirección deje un feedback u observación en tus sesiones. Abre la campana y pulsa «Activar alertas en este dispositivo».',
+      actionHint: 'Para usarla como app en tu celular o PC, elige «Instalar app» o «Agregar a pantalla de inicio» en el menú de tu navegador.',
     },
 
     // ── Onboarding exclusivo para Directora Clínica / Super Admin ─────────
@@ -137,7 +145,15 @@ export const CLINIC_TOUR: TourConfig = {
       roles: ['admin', 'superadmin'],
       title: 'Soporte y guías contextuales',
       body: 'Accede a soporte por WhatsApp o repite este recorrido cuando lo necesites con «Guía rápida».',
-      actionHint: '¡Todo listo para supervisar!',
+      actionHint: 'Revisa el último paso para configurar alertas.',
+    },
+    {
+      id: 'admin-notifications-install',
+      target: 'notifications-trigger',
+      roles: ['admin', 'superadmin'],
+      title: 'Notificaciones y acceso como app',
+      body: 'La campana centraliza los avisos del centro. Cuando dejes feedback u observaciones en una sesión, la licenciada recibirá la alerta automáticamente.',
+      actionHint: 'Puedes instalar el panel como app desde el menú de tu navegador («Instalar app» o «Agregar a pantalla de inicio»).',
     },
   ],
   viewGuides: [
@@ -156,9 +172,9 @@ export const CLINIC_TOUR: TourConfig = {
         },
         {
           id: 'ds-2',
-          title: 'Indicaciones de Dirección',
-          body: 'Cuando la Directora Clínica deja feedback en una sesión, aparece aquí en una lista prioritaria junto con un aviso superior.',
-          actionHint: 'Pulsa «Abrir sesión» para revisar la indicación y ajustar tu plan.',
+          title: 'Indicaciones y observaciones de Dirección',
+          body: 'Cuando la Directora Clínica deja feedback u observación en una sesión, aparece aquí en una lista prioritaria junto con un aviso superior.',
+          actionHint: 'Haz clic en la fila para revisar la indicación y ajustar tu plan.',
         },
         {
           id: 'ds-3',
@@ -182,7 +198,7 @@ export const CLINIC_TOUR: TourConfig = {
           id: 'da-2',
           title: 'Avance por licenciada',
           body: 'La tabla central resume cuántos pacientes, sesiones sin planificar e indicaciones tiene cada profesional.',
-          actionHint: 'Pulsa «Ver pacientes» en cualquier fila para ir directo a su cartera filtrada.',
+          actionHint: 'Haz clic en cualquier fila para ir directo a su cartera de pacientes filtrada.',
         },
         {
           id: 'da-3',

@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
       rbac: RBAC_MANIFEST,
       driver: 'gas',
       locale: 'es-PE',
-      idleTimeoutMinutes: 30,
+      idleTimeoutMinutes: 0,
       brand: {
         name: environment.appName || 'Gestión Terapéutica',
         logoUrl: '/icons/icon-192x192.png',
@@ -41,7 +41,7 @@ export const appConfig: ApplicationConfig = {
       },
       tour: CLINIC_TOUR,
       pwaInstall: {
-        enabled: true,
+        enabled: false,
         label: 'Instalar app',
         description: 'Instalar la aplicación en este dispositivo',
         placement: 'sidebar',

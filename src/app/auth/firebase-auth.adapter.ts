@@ -48,4 +48,13 @@ export class AppFirebaseAuthAdapter implements FirebaseAuthAdapter {
     }
     return user.getIdToken(true);
   }
+
+  async waitForIdToken(): Promise<string | null> {
+    const auth = this.auth();
+    await auth.authStateReady();
+    if (!auth.currentUser) {
+      return null;
+    }
+    return auth.currentUser.getIdToken();
+  }
 }

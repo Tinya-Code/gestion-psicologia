@@ -5,7 +5,7 @@ export const clinicalLayout = defineLayout({
   page: { size: 'A4', margins: [40, 42, 42, 42] },
   theme: {
     preset: 'clinical',
-    primary: '#123B70',
+    primary: '#0369A1',
     fontFamily: 'Inter',
     fontSize: 9.2,
     lineHeight: 1.42,

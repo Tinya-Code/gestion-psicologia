@@ -1,26 +1,29 @@
 @theme {
-  /* Clinical brand & atmosphere */
-  --color-primary: #123b70;
+  /* Azul Cielo / Petrol Limpio — Light Mode Brand & Atmosphere */
+  --color-primary: #0369a1;
+  --color-primary-hover: #075985;
+  --color-primary-soft: #e0f2fe;
   --color-on-primary: #ffffff;
-  --color-clinic-teal: #1e6466;
-  --color-accent: #28639e;
-  --color-accent-text: #123b70;
+  --color-clinic-teal: #0f766e;
+  --color-accent: #0284c7;
+  --color-accent-text: #0c4a6e;
 
-  /* Calm cool-tinted clinical surfaces & borders (light mode; dark.css overrides under data-theme='dark') */
+  /* Crisp cool-neutral surfaces & borders */
   --color-surface: #ffffff;
-  --color-surface-raised: #f4f7fb;
-  --color-surface-subtle: #eaf0f7;
-  --color-border: #dce5f0;
+  --color-surface-raised: #f6f9fc;
+  --color-surface-subtle: #edf3f8;
+  --color-border: #dce6f0;
+  --color-border-input: #c5d4e3;
 
   /* Clinical semantic states */
   --color-danger: #c0392b;
-  --color-success: #21845d;
-  --color-warning: #a86b12;
-  --color-info: #28639e;
+  --color-success: #0f766e;
+  --color-warning: #b45309;
+  --color-info: #0369a1;
 
   /* Retrocompatible neutral aliases */
-  --color-neutral: #526176;
-  --color-neutral-light: #8190a3;
+  --color-neutral: #475569;
+  --color-neutral-light: #64748b;
 
   /* Typography */
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -33,4 +36,31 @@
   --radius-control: 0.625rem;
   --radius-overlay: 0.875rem;
   --radius-card: 1rem;
+}
+
+/* Unlayered Dark Mode override (beats Tailwind @layer theme):
+   Legible graphite-slate surfaces + luminous Sky/Petrol primary (>= 7:1 contrast). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-surface: #111827;
+  --color-surface-raised: #172133;
+  --color-surface-subtle: #1f2d44;
+  --color-surface-overlay: #182336;
+  --color-skeleton: #293852;
+  --color-border: #26354d;
+  --color-border-input: #364966;
+  --color-border-strong: #64748b;
+
+  --color-primary: #38bdf8;
+  --color-primary-hover: #7dd3fc;
+  --color-primary-soft: rgb(56 189 248 / 0.16);
+  --color-on-primary: #0b1220;
+  --color-clinic-teal: #2dd4bf;
+  --color-accent: #38bdf8;
+  --color-accent-text: #bae6fd;
+
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
 }
